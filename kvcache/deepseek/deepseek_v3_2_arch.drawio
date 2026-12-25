@@ -1,0 +1,1030 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="DeepSeek-V3.2 Architecture Generator v2" version="24.7.17">
+  <diagram id="v32_arch" name="1-整体架构">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1580" pageHeight="1080" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v32_arch_11" value="DeepSeek-V3.2 (671B-A37B) 整体架构 — DeepGEMM FP8 + FlashMLA 口径" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1540" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_12" value="61 层主干 (3 Dense L0–2 + 58 MoE L3–60) · 全 61 层独立 MLA + Lightning Indexer (DSA Top-2048) · 无序列压缩/SWA/CED · 全量标注 Shape 与 Dtype" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1540" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_13" value="FP8 E4M3 (128×128 SF, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="358" y="70" width="162" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_14" value="BF16 (1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="528" y="70" width="88" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_15" value="FP32 Bias/Norm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="624" y="70" width="104" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_16" value="KV Cache (FP8 656B / 132B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="736" y="70" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_17" value="DSA Top-2048 Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="70" width="136" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_18" value="FlashMLA Attention (BF16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1054" y="70" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_19" value="MoE Block × 58 层 (L3–60)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#1D4ED8;arcSize=4;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="28" y="250" width="326" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_20" value="Dense Block × 3 层 (L0–2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#B45309;arcSize=4;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="28" y="536" width="326" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_21" value="&lt;b&gt;1× MTP Layer (L61, 11.73 GB)&lt;/b&gt;&lt;br/&gt;MLA+DSA+256E MoE · 详情见图 4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#334155;strokeWidth=1.3;dashed=1;dashPattern=5 4;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="52" y="112" width="278" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_22" value="&lt;b&gt;LM-Head&lt;/b&gt; [129280, 7168] BF16&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;Prefill 仅末尾 1 tok · Decode 1 tok&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="52" y="166" width="278" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_23" value="Final RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="52" y="212" width="278" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_24" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="178" y="278" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_25" value="&lt;b&gt;MoE (256E top8 + 1 Shared)&lt;/b&gt;&lt;br/&gt;FP8 128×128 · inter=2048" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="316" width="246" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_26" value="Post-Attention RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="364" width="246" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_27" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="178" y="398" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_28" value="&lt;b&gt;MLA + DSA (Top-2048)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Main 656 B + Idx 132 B = 788 B/tok/L&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="434" width="246" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_29" value="Input RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="476" width="246" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_30" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="178" y="566" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_31" value="&lt;b&gt;Dense SwiGLU MLP&lt;/b&gt;&lt;br/&gt;FP8 128×128 · inter=18432" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="604" width="246" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_32" value="Post-Attention RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="652" width="246" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_33" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="178" y="686" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_34" value="&lt;b&gt;MLA + DSA (Top-2048)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Main 656 B + Idx 132 B = 788 B/tok/L&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="722" width="246" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_35" value="Input RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="764" width="246" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_36" value="&lt;b&gt;Embedding&lt;/b&gt; [129280, 7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6366F1;strokeColor=#4338CA;fontColor=#FFFFFF;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="52" y="830" width="278" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_37" value="Tokenizer (vocab=129,280 · ctx=128K)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="64" y="890" width="254" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_38" value="&lt;b&gt;Text Input&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontColor=#334155;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="141" y="944" width="100" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_39" value="单流残差: [B, S, 7168] BF16&lt;br/&gt;(无 Hyper-Connections / 无 Engram)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=9.5;" vertex="1" parent="1">
+          <mxGeometry x="44" y="984" width="294" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_38" target="v32_arch_37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_37" target="v32_arch_36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_42" value="[B, S, 7168]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_36" target="v32_arch_35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_35" target="v32_arch_34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_34" target="v32_arch_33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_33" target="v32_arch_32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_32" target="v32_arch_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_31" target="v32_arch_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_30" target="v32_arch_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_49" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_29" target="v32_arch_28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_28" target="v32_arch_27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_27" target="v32_arch_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_26" target="v32_arch_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_53" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_25" target="v32_arch_24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_54" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_24" target="v32_arch_23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_55" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_23" target="v32_arch_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_56" value="Draft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_22" target="v32_arch_21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_57" value="MoE 模块 (L3–60 共 58 层 · DeepGEMM FP8 Grouped GEMM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="392" y="112" width="474" height="282" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_58" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="558" y="144" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_59" value="256 Routed (Top-8, FP8 W8A8 · 吞吐 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#B45309;arcSize=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="408" y="184" width="294" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_60" value="&lt;b&gt;Expert 1&lt;/b&gt;&lt;br/&gt;FP8 128×128" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="218" width="102" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_61" value="• • •" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontColor=#334155;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="528" y="226" width="46" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_62" value="&lt;b&gt;Expert 256&lt;/b&gt;&lt;br/&gt;FP8 128×128" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="580" y="218" width="108" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_63" value="1 Shared (W8A8)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#B45309;arcSize=4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="716" y="184" width="136" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_64" value="&lt;b&gt;Shared MLP&lt;/b&gt;&lt;br/&gt;FP8 128×128&lt;br/&gt;吞吐 0.5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="728" y="212" width="112" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_65" value="&lt;b&gt;Router Gate&lt;/b&gt; [256, 7168] BF16 (+FP32 bias) → Top-8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="412" y="298" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_66" value="x [B, S, 7168] FP8 (1×128 动态) / BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="456" y="352" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_67" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_66" target="v32_arch_65">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_68" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_66" target="v32_arch_64">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="784" y="366" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_69" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_65" target="v32_arch_60">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_70" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_65" target="v32_arch_62">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_71" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_60" target="v32_arch_58">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="239" />
+              <mxPoint x="400" y="157" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_72" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_62" target="v32_arch_58">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="708" y="239" />
+              <mxPoint x="708" y="157" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_73" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_64" target="v32_arch_58">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="858" y="238" />
+              <mxPoint x="858" y="157" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_74" value="SwiGLU 结构 (Dense / MoE 专家)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FEF9;strokeColor=#16A34A;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#15803D;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="886" y="112" width="324" height="282" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_75" value="&lt;b&gt;w2 (down_proj)&lt;/b&gt; [7168, inter]&lt;br/&gt;FP8 E4M3 (128×128 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="930" y="148" width="236" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_76" value="⊙" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="962" y="206" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_77" value="SiLU" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1078" y="206" width="86" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_78" value="&lt;b&gt;w3 (up)&lt;/b&gt;&lt;br/&gt;[inter, 7168] FP8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="904" y="258" width="134" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_79" value="&lt;b&gt;w1 (gate)&lt;/b&gt;&lt;br/&gt;[inter, 7168] FP8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1058" y="258" width="134" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_80" value="x [T, 7168] FP8 (1×128 动态)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="322" width="216" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_81" value="Dense: inter=18432 (396 MB/L)&lt;br/&gt;MoE 单槽: inter=2048 (44.05 MB/L)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontColor=#334155;fontSize=9.5;fontColor=#15803D;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="898" y="356" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_82" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_80" target="v32_arch_78">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_83" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_80" target="v32_arch_79">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_84" value="[T, inter]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_78" target="v32_arch_76">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_85" value="[T, inter]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_79" target="v32_arch_77">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_86" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_77" target="v32_arch_76">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_87" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_76" target="v32_arch_75">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_88" value="官方部署口径与量化布局" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#7E22CE;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="112" width="320" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_89" value="&lt;b&gt;Hopper SM90 (主口径)&lt;/b&gt;: FP8 128×128 FP32 SF (8.90 MB) → B=1 权重 &lt;b&gt;38.548 GB&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Blackwell SM100&lt;/b&gt;: 广播 1×128 UE8M0 SF (284.49 MB) → B=1 权重 38.824 GB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1246" y="148" width="288" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_90" value="全 61 层独立 KV 缓存特征" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#334155;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="260" width="320" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_91" value="&lt;b&gt;Global KV / tok = 48,068 B&lt;/b&gt; (128K = &lt;b&gt;6.300 GB&lt;/b&gt;)&lt;br/&gt;• Main KV: 61×656 B = 40,016 B (512 FP8 + 16 SF + 128 RoPE)&lt;br/&gt;• Idx K: 61×132 B = 8,052 B (128 FP8 + 4 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=9.6;fillColor=#FEF2F2;strokeColor=#FCA5A5;" vertex="1" parent="1">
+          <mxGeometry x="1246" y="296" width="288" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_92" value="MLA + DSA Attention (全 61 层 · Decode 走 MQA 矩阵吸收态，Prefill 支持 MHA 非吸收展开)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#B45309;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="392" y="414" width="1158" height="642" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_93" value="&lt;b&gt;核心维度配置 (V3.2)&lt;/b&gt;&lt;br/&gt;hidden_size (D) = 7168&lt;br/&gt;num_heads (Hq)  = 128&lt;br/&gt;q_lora_rank     = 1536&lt;br/&gt;kv_lora_rank    = 512&lt;br/&gt;qk_nope / rope  = 128 / 64&lt;br/&gt;v_head_dim      = 128&lt;br/&gt;idx_heads × dim = 64 × 128 FP8&lt;br/&gt;DSA top-k       = 2048&lt;br/&gt;Main / Idx KV   = 656B / 132B&lt;br/&gt;Global KV/tok   = &lt;b&gt;48,068 B&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="410" y="454" width="248" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_94" value="&lt;b&gt;Linear o_proj&lt;/b&gt; [7168, 16384] FP8 (128×128 SF)&lt;br/&gt;→ Out [B, S_q, 7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="802" y="452" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_95" value="&lt;b&gt;Decode: W_UV 吸收 bmm&lt;/b&gt; [128, 512, 128] FP8 | &lt;b&gt;Prefill MHA:&lt;/b&gt; 直接输出 [128, 128]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="736" y="512" width="472" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_96" value="&lt;b&gt;FlashMLA Sparse Attention&lt;/b&gt; — DSA Top-2048 (BF16×BF16→FP32)&lt;br/&gt;&lt;font style='font-size:10px'&gt;Decode: MQA (576+512 维, 34.80 G) | Prefill: MHA 展开 (192+128 维, 10.23 G) 或 FlashMLA 吸收&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="686" y="568" width="572" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_97" value="Split (128+64) → RoPE(64)&lt;br/&gt;Decode: q_nope×W_UK → [128, 576]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="416" y="672" width="214" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_98" value="&lt;b&gt;Linear q_b_proj&lt;/b&gt;&lt;br/&gt;[24576, 1536] FP8 (128×128)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="742" width="198" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_99" value="q_a_layernorm [1536] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="810" width="198" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_100" value="&lt;b&gt;Linear q_a_proj&lt;/b&gt;&lt;br/&gt;[1536, 7168] FP8 (128×128)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="892" width="198" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_101" value="&lt;b&gt;Select (Top-2048)&lt;/b&gt;&lt;br/&gt;Decode: 反量化 576 BF16&lt;br/&gt;Prefill: kv_b_proj 展开 K/V" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="748" y="650" width="198" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_102" value="&lt;b&gt;Main KV Cache (61 层)&lt;/b&gt;&lt;br/&gt;656 B/tok (512 FP8 + 16 SF + 128 RoPE)&lt;br/&gt;128K 容量: 5.245 GB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="732" y="730" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_103" value="Split: kv_a_norm(512) + RoPE(64)&lt;br/&gt;→ FP8 量化写 Cache / BF16 Prefill" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="742" y="812" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_104" value="&lt;b&gt;kv_a_proj_with_mqa&lt;/b&gt;&lt;br/&gt;[576, 7168] FP8 (128×128)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="748" y="892" width="198" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_105" value="&lt;b&gt;DeepGEMM fp8_index (MQA Logits)&lt;/b&gt;&lt;br/&gt;FP8×FP8 (吞吐 0.5) → ReLU → Top-2048&lt;br/&gt;64 heads × 128 dim · 全量扫描 seq" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1188" y="646" width="250" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_106" value="&lt;b&gt;idx.wq_b&lt;/b&gt; [8192, 1536] FP8&lt;br/&gt;RoPE → Hadamard → q_idx [64,128]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1124" y="730" width="206" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_107" value="&lt;b&gt;Idx K Cache (61 层)&lt;/b&gt;&lt;br/&gt;FP8 132 B/tok (128+4 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1372" y="730" width="158" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_108" value="&lt;b&gt;idx.wk&lt;/b&gt; [128, 7168] FP8&lt;br/&gt;k_norm → RoPE → Hadamard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1368" y="804" width="166" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_109" value="&lt;b&gt;weights_proj&lt;/b&gt;&lt;br/&gt;[64, 7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="892" width="146" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_110" value="&lt;b&gt;输入隐藏态 x&lt;/b&gt;  [B, S_q, 7168]  FP8 (1×128 动态) / BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="548" y="992" width="660" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_111" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.06;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_110" target="v32_arch_100">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_112" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.45;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_110" target="v32_arch_104">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_113" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.91;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_110" target="v32_arch_109">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_114" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.98;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_110" target="v32_arch_108">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1451" y="1009" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_115" value="[B,S_q,1536]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_100" target="v32_arch_99">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_116" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_99" target="v32_arch_98">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_117" value="共享 c_q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_99" target="v32_arch_106">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="824" />
+              <mxPoint x="650" y="868" />
+              <mxPoint x="1227" y="868" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_118" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_98" target="v32_arch_97">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_119" value="Q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.08;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_97" target="v32_arch_96">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="523" y="646" />
+              <mxPoint x="732" y="646" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_120" value="[B,S_q,576]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_104" target="v32_arch_103">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_121" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_103" target="v32_arch_102">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_122" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_102" target="v32_arch_101">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_123" value="Top-2048 KV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_101" target="v32_arch_96">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_124" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_108" target="v32_arch_107">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_125" value="k_idx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.82;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_107" target="v32_arch_105">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_126" value="q_idx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_106" target="v32_arch_105">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_127" value="w" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.05;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_109" target="v32_arch_105">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105" y="712" />
+              <mxPoint x="1200" y="712" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_arch_128" value="topk_idx (2048)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_105" target="v32_arch_101">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_129" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_96" target="v32_arch_95">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_130" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_95" target="v32_arch_94">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_131" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3B82F6;strokeWidth=1.1;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_25" target="v32_arch_57">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_arch_132" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.1;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.14;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_arch_28" target="v32_arch_92">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="v32_decode" name="2-Decode计算流(MQA吸收)">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1660" pageHeight="990" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v32_decode_11" value="DeepSeek-V3.2 计算流图 — Decode 模式 (MLA 矩阵吸收态 MQA + DSA Top-2048)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1620" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_12" value="具体张量示例：B=1, S_q=1, S_k=128K (131,072) · W_UK 吸收进 q_nope、W_UV 吸收进 Attention 输出 · FlashMLA 就地反量化 656 B FP8 缓存 → BF16 MMA" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1620" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_13" value="FP8 E4M3 (128×128 SF, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="398" y="70" width="162" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_14" value="BF16 (1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="568" y="70" width="88" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_15" value="FP32 Bias/Norm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="664" y="70" width="104" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_16" value="KV Cache (FP8 656B / 132B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="776" y="70" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_17" value="DSA Top-2048 Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="70" width="136" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_18" value="FlashMLA Attention (BF16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1094" y="70" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_19" value="MLA Attention (MQA 矩阵吸收态 · FlashMLA Decode)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="24" y="106" width="860" height="808" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_20" value="Lightning Indexer (DSA Top-2048 · 61 层全量 FP8 扫描)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FEF9;strokeColor=#16A34A;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#15803D;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="904" y="106" width="732" height="808" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_21" value="&lt;b&gt;hidden (RMSNorm 输出)&lt;/b&gt;  T[B, S_q, D] = (1, 1, 7168) · FP8 (1×128 动态) / BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="180" y="934" width="1300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_22" value="&lt;b&gt;hidden_out&lt;/b&gt;  (1, 1, 7168) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="329" y="140" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_23" value="&lt;b&gt;Linear o_proj&lt;/b&gt;  W[7168, 16384] FP8 (128×128 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="269" y="198" width="370" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_24" value="&lt;b&gt;W_UV 吸收 bmm (kv_b 下半)&lt;/b&gt;  W[128, 512, 128] FP8&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;O_latent (1,128,1,512) → O_heads (1,1,16384)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="254" y="260" width="400" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_25" value="&lt;b&gt;FlashMLA Sparse Decode (MQA 吸收态)&lt;/b&gt; — QK / PV: BF16×BF16→FP32&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;Q[128, 576] × K^T[576, 2048] → Softmax → × V[2048, 512] · 34.796 GFlops/tok (61L)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="336" width="788" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_26" value="Concat → &lt;b&gt;Q&lt;/b&gt; (1, 128, 1, 576) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="112" y="422" width="250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_27" value="&lt;b&gt;W_UK 吸收 bmm (kv_b 上半)&lt;/b&gt;&lt;br/&gt;W[128, 128, 512] FP8 → (128, 512)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="56" y="492" width="206" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_28" value="RoPE (64 维)&lt;br/&gt;(128, 64) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="286" y="492" width="124" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_29" value="Split: q_nope (128,128) | q_rope (128,64)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="102" y="570" width="264" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_30" value="&lt;b&gt;Linear q_b_proj&lt;/b&gt;&lt;br/&gt;W[24576, 1536] FP8 (128×128 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="128" y="632" width="212" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_31" value="q_a_layernorm [1536] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="136" y="708" width="196" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_32" value="&lt;b&gt;Linear q_a_proj&lt;/b&gt;&lt;br/&gt;W[1536, 7168] FP8 (128×128 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="128" y="786" width="212" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_33" value="就地反量化 → &lt;b&gt;KV&lt;/b&gt; (1, 2048, 576) BF16&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;K = [c_kv(512), k_pe(64)] · V = c_kv(512)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="422" width="264" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_34" value="&lt;b&gt;Select (Top-2048)&lt;/b&gt;&lt;br/&gt;按 topk_indices 读 2048×656 B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="564" y="496" width="216" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_35" value="&lt;b&gt;Main KV Cache (61 层)&lt;/b&gt;&lt;br/&gt;656 B/tok (512 FP8 + 16 SF + 128 RoPE)&lt;br/&gt;128K 容量: 5.245 GB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="548" y="574" width="248" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_36" value="Split: kv_a_norm(512)→FP8 + RoPE(64) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="666" width="264" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_37" value="&lt;b&gt;kv_a_proj_with_mqa&lt;/b&gt;&lt;br/&gt;W[576, 7168] FP8 (128×128 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="562" y="744" width="220" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_38" value="&lt;b&gt;Decode 单步指标 @128K (61 层, B=1)&lt;/b&gt;&lt;br/&gt;• Main KV 读 (Top-2048): &lt;b&gt;0.082 GB&lt;/b&gt; (常量)&lt;br/&gt;• Indexer K 读 (128K): &lt;b&gt;1.055 GB&lt;/b&gt; (占 92.8%)&lt;br/&gt;• 激活权重访存 (SM90): &lt;b&gt;38.548 GB&lt;/b&gt;&lt;br/&gt;• 算力: 38.54G GEMM + 34.80G MLA + 65.50G Idx = &lt;b&gt;138.831 G&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=9.6;fillColor=#EFF6FF;strokeColor=#93C5FD;" vertex="1" parent="1">
+          <mxGeometry x="506" y="804" width="356" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.06;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_21" target="v32_decode_32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.38;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_21" target="v32_decode_37">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="484" y="916" />
+              <mxPoint x="484" y="765" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_decode_41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_32" target="v32_decode_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_31" target="v32_decode_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_30" target="v32_decode_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_44" value="q_nope" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_29" target="v32_decode_27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_45" value="q_rope" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.78;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_29" target="v32_decode_28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_27" target="v32_decode_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.78;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_28" target="v32_decode_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_48" value="Q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.22;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_26" target="v32_decode_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_49" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_37" target="v32_decode_36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_50" value="写 656 B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_36" target="v32_decode_35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_51" value="读 2048×656 B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_35" target="v32_decode_34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_34" target="v32_decode_33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_53" value="K / V" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.78;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_33" target="v32_decode_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_54" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_25" target="v32_decode_24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_55" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_24" target="v32_decode_23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_56" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_23" target="v32_decode_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_57" value="&lt;b&gt;topk_indices&lt;/b&gt;  (1, 1, 2048) int32&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;每层独立筛选 Top-2048 (无跨层复用)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1086" y="142" width="330" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_58" value="ReLU → Weighted Sum → Top-2048&lt;br/&gt;score (1, 1, 128K) FP32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1126" y="224" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_59" value="&lt;b&gt;DeepGEMM fp8_paged_mqa_logits&lt;/b&gt;&lt;br/&gt;FP8×FP8 (吞吐 0.5) · 64 heads × 128 dim&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;logits (1, 64, 1, 128K) FP32&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1106" y="304" width="290" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_60" value="&lt;b&gt;weights_proj (61 层)&lt;/b&gt;&lt;br/&gt;W[64, 7168] BF16&lt;br/&gt;→ w (1, 64, 1, 1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="924" y="534" width="152" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_61" value="RoPE(64) → Hadamard → FP8&lt;br/&gt;q_idx (1, 64, 1, 128) FP8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1102" y="422" width="196" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_62" value="&lt;b&gt;indexer.wq_b (61 层)&lt;/b&gt;&lt;br/&gt;W[8192, 1536] FP8 (128×128)&lt;br/&gt;复用左侧 c_q (1,1,1536)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1098" y="534" width="204" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_63" value="&lt;b&gt;Idx K Cache (61 层)&lt;/b&gt;&lt;br/&gt;FP8 132 B/tok (128+4 SF)&lt;br/&gt;128K 全量扫描: 1.055 GB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1384" y="412" width="226" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_64" value="k_norm (FP32) → RoPE(64)&lt;br/&gt;Hadamard → Quant FP8 (132 B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1384" y="534" width="226" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_65" value="&lt;b&gt;indexer.wk (61 层)&lt;/b&gt;&lt;br/&gt;W[128, 7168] FP8 (128×128 SF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1384" y="650" width="226" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_66" value="&lt;b&gt;DSA Indexer 性能特征 @128K (61 层)&lt;/b&gt;&lt;br/&gt;• 算力: 61×64×128K×128×2×0.5 = &lt;b&gt;65.498 GFlops&lt;/b&gt;&lt;br/&gt;• 1024K 算力飙升至 523.986 G (占整模型 87.7%)&lt;br/&gt;• 访存: 61×128K×132B = &lt;b&gt;1.055 GB&lt;/b&gt; (KV 瓶颈)&lt;br/&gt;• 对齐 V4.1 论文 Fig 2: 误差均在 ±1.75% 以内" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=9.6;fillColor=#F0FDF4;strokeColor=#86EFAC;" vertex="1" parent="1">
+          <mxGeometry x="930" y="742" width="426" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_67" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.64;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_21" target="v32_decode_60">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="916" />
+              <mxPoint x="914" y="916" />
+              <mxPoint x="914" y="620" />
+              <mxPoint x="1000" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_decode_68" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_21" target="v32_decode_65">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_69" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_31" target="v32_decode_62">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="462" y="722" />
+              <mxPoint x="462" y="646" />
+              <mxPoint x="1200" y="646" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_decode_70" value="共享 c_q (1,1,1536)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontColor=#334155;fontSize=9.5;fontColor=#15803D;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="958" y="628" width="126" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_71" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_65" target="v32_decode_64">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_72" value="写 132 B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_64" target="v32_decode_63">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_73" value="k_idx (128K)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_63" target="v32_decode_59">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1497" y="331" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_decode_74" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_62" target="v32_decode_61">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_75" value="q_idx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_61" target="v32_decode_59">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_76" value="w (BF16)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_60" target="v32_decode_58">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="244" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_decode_77" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_59" target="v32_decode_58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_78" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_58" target="v32_decode_57">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_decode_79" value="topk_indices (2048)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2.0;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_decode_57" target="v32_decode_34">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="163" />
+              <mxPoint x="890" y="517" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="v32_prefill" name="3-Prefill计算流(MHA展开)">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1680" pageHeight="990" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v32_prefill_11" value="DeepSeek-V3.2 计算流图 — Prefill 模式 (MHA 非吸收展开 vs FlashMLA BF16 访存)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1640" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_12" value="具体张量示例：B=1, S=128K (131,072) · MHA 展开使 QK/PV 维宽从 1088 降至 320 (MLA 算力省 70.6%) · FlashMLA Prefill 读 BF16 1152 B/tok · 末尾 1 tok LM-Head" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1640" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_13" value="FP8 E4M3 (128×128 SF, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="408" y="70" width="162" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_14" value="BF16 (1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="578" y="70" width="88" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_15" value="FP32 Bias/Norm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="674" y="70" width="104" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_16" value="KV Cache (FP8 656B / 132B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="786" y="70" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_17" value="DSA Top-2048 Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="70" width="136" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_18" value="FlashMLA Attention (BF16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="70" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_19" value="一、MLA Prefill — MHA 非吸收展开流图 (vLLM / SGLang 主线)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="24" y="106" width="940" height="808" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_20" value="二、DSA 因果下三角 Indexer (S²/2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FEF9;strokeColor=#16A34A;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#15803D;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="984" y="106" width="672" height="366" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_21" value="三、Prefill @128K 算力路线对比与 HBM 访存构成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#B45309;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="984" y="490" width="672" height="424" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_22" value="&lt;b&gt;Prompt hidden&lt;/b&gt;  T[B, S, D] = (1, 128K, 7168) · 全 61 层跑全序列 S（无 YoCo 截断）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="140" y="934" width="1400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_23" value="&lt;b&gt;LM-Head (仅末尾 1 tok)&lt;/b&gt;  [1, 1, 7168] → [1, 1, 129280] BF16 (0.0019 T)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="256" y="140" width="476" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_24" value="&lt;b&gt;Linear o_proj&lt;/b&gt;  W[7168, 16384] FP8 → Out (1, 128K, 7168) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="200" width="408" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_25" value="&lt;b&gt;MHA Sparse Prefill Attention&lt;/b&gt; — 因果 Top-2048 (avg_keys = 2032.01 @128K)&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;Q[128, 128K, 192] × K^T[128, 192, 2032] → Softmax → × V[128, 2032, 128] · &lt;b&gt;BF16 (1,330.9 TFlops)&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="54" y="268" width="880" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_26" value="Split + RoPE(64)&lt;br/&gt;&lt;b&gt;Q&lt;/b&gt; (128, 128K, 192) BF16&lt;br/&gt;&lt;font style='font-size:9px'&gt;不吸收 W_UK (128+64 维)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="68" y="366" width="200" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_27" value="&lt;b&gt;Linear q_b_proj&lt;/b&gt;&lt;br/&gt;W[24576, 1536] FP8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="74" y="480" width="188" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_28" value="q_a_layernorm [1536] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="74" y="594" width="188" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_29" value="&lt;b&gt;Linear q_a_proj&lt;/b&gt;&lt;br/&gt;W[1536, 7168] FP8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="74" y="744" width="188" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_30" value="&lt;b&gt;Select K (Top-2048)&lt;/b&gt;&lt;br/&gt;(128, 2032, 192) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="356" y="368" width="186" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_31" value="&lt;b&gt;Select V (Top-2048)&lt;/b&gt;&lt;br/&gt;(128, 2032, 128) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="624" y="368" width="186" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_32" value="Concat K_nope(128) + bcast k_pe(64)&lt;br/&gt;K (128, 128K, 192) BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="468" width="238" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_33" value="&lt;b&gt;kv_b_proj 展开 (61 层)&lt;/b&gt;&lt;br/&gt;W[32768, 512] FP8 → K_nope[128,128] + V[128,128]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="448" y="566" width="314" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_34" value="Split: c_kv = kv_a_norm(512) | k_pe = RoPE(64)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="448" y="668" width="314" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_35" value="&lt;b&gt;kv_a_proj_with_mqa&lt;/b&gt;&lt;br/&gt;W[576, 7168] FP8 → (1, 128K, 576)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="492" y="744" width="226" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_36" value="&lt;b&gt;写入 Main KV Cache&lt;/b&gt;&lt;br/&gt;656 B/tok (持久化)&lt;br/&gt;+ 1152 B/tok BF16 缓冲" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="786" y="650" width="156" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_37" value="&lt;b&gt;FlashMLA Prefill 备选路径&lt;/b&gt;&lt;br/&gt;跳过 kv_b 展开，直接用 BF16 1152 B/tok 缓冲跑 MQA 吸收态" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=9.5;fillColor=#FEF3C7;strokeColor=#F59E0B;" vertex="1" parent="1">
+          <mxGeometry x="748" y="742" width="198" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.06;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_22" target="v32_prefill_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_22" target="v32_prefill_35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_29" target="v32_prefill_28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_28" target="v32_prefill_27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_27" target="v32_prefill_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_43" value="Q (192)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.13;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_26" target="v32_prefill_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_35" target="v32_prefill_34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_45" value="c_kv (512)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_34" target="v32_prefill_33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_46" value="持久化" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_34" target="v32_prefill_36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_47" value="k_pe (64)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_34" target="v32_prefill_32">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="378" y="684" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_prefill_48" value="K_nope" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.22;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_33" target="v32_prefill_32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_49" value="V (128)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.78;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_33" target="v32_prefill_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_32" target="v32_prefill_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_51" value="K" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.45;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_30" target="v32_prefill_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_52" value="V" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_31" target="v32_prefill_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_53" value="O (128K, 16384)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_25" target="v32_prefill_24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_54" value="末尾 1 tok" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_24" target="v32_prefill_23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_55" value="&lt;b&gt;topk_indices&lt;/b&gt; (128K, 2048) int32 · 因果下三角 S²/2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1084" y="148" width="472" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_56" value="&lt;b&gt;DeepGEMM Causal FP8 MQA Logits (61 层)&lt;/b&gt;&lt;br/&gt;q_idx [128K, 64, 128] × k_idx [128K, 128] (FP8 0.5)&lt;br/&gt;算力: &lt;b&gt;4,292.493 TFlops&lt;/b&gt; (占总算力 41.1%) · 读 Idx K: &lt;b&gt;527.700 MB/tok&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1044" y="214" width="552" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_57" value="&lt;b&gt;idx.wq_b&lt;/b&gt; [8192,1536] FP8&lt;br/&gt;(复用 c_q) → RoPE/Hadamard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="326" width="206" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_58" value="&lt;b&gt;weights_proj&lt;/b&gt;&lt;br/&gt;[64,7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="326" width="128" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_59" value="&lt;b&gt;idx.wk&lt;/b&gt; [128,7168] FP8&lt;br/&gt;→ 写 Idx Cache (132 B/tok)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="326" width="214" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_60" value="1024K 序列时 Indexer 算力高达 274.7 PFlops (占 84.8%)，成为长文本 Prefill 绝对瓶颈" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=9.6;fillColor=#F0FDF4;strokeColor=#86EFAC;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="412" width="600" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_61" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_57" target="v32_prefill_56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_62" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_58" target="v32_prefill_56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_63" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.82;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_59" target="v32_prefill_56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_64" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_56" target="v32_prefill_55">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_65" value="topk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_prefill_55" target="v32_prefill_31">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="972" y="165" />
+              <mxPoint x="972" y="391" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_prefill_66" value="&lt;b&gt;1. Prefill 算力路线对比 @128K (1-tok lm_head)&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;MHA 非吸收 (主线)&lt;/b&gt;: GEMM 4,808.2 T + MLA 1,330.9 T + Idx 4,292.5 T = &lt;b&gt;10,431.649 TFlops&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;FlashMLA 吸收 MQA&lt;/b&gt;: GEMM 4,808.2 T + MLA 4,525.2 T + Idx 4,292.5 T = &lt;b&gt;13,625.880 TFlops&lt;/b&gt; (+30.6%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="534" width="624" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_67" value="&lt;b&gt;2. MLA 读 (FlashMLA BF16 1152 B/tok)&lt;/b&gt;&lt;br/&gt;61L × 2032.01 × 1152 B = &lt;b&gt;142.793 MB/tok&lt;/b&gt; (存储下界 656 B 为 81.313 MB/tok)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="628" width="624" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_68" value="&lt;b&gt;3. Indexer 读 (FP8 132 B/tok) + KV 写/准备&lt;/b&gt;&lt;br/&gt;Idx 下三角: 61L × (S+1)/2 × 132 B = &lt;b&gt;527.700 MB/tok&lt;/b&gt; · 写/准备: &lt;b&gt;0.118 MB/tok&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="698" width="624" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_69" value="&lt;b&gt;4. 权重按 S 摊薄 (全命中 256 专家)&lt;/b&gt;&lt;br/&gt;672.177 GB ÷ 128K = &lt;b&gt;5.128 MB/tok&lt;/b&gt; (权重仅占 HBM 总访存的 &lt;b&gt;0.8%&lt;/b&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="768" width="624" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_prefill_70" value="&lt;b&gt;@128K 实跑汇总：KV 670.611 MB/tok (87.898 TB/step，占 99.2%) vs 权重 5.128 MB/tok&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;对比 656 B 存储下界 (609.061 MB/tok, 79.831 TB/step)，长序列下因 Indexer 占主体差距收敛至 10%&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fillColor=#ECFDF5;strokeColor=#10B981;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="838" width="624" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="v32_mtp" name="4-MTP结构与投机流">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1640" pageHeight="960" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v32_mtp_11" value="DeepSeek-V3.2 (671B-A37B) MTP 模块结构与投机解码流图 (layers.61)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_12" value="1 层独立自回归 MTP (MLA + DSA Top-2048 + 256E top8 MoE, 静态权重 +11.732 GB) · 复用主干 Embedding / LM-Head · Global KV +788 B/tok (+1.64%)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1600" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_13" value="FP8 E4M3 (128×128 SF, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="388" y="70" width="162" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_14" value="BF16 (1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="558" y="70" width="88" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_15" value="FP32 Bias/Norm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="654" y="70" width="104" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_16" value="KV Cache (FP8 656B / 132B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="766" y="70" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_17" value="DSA Top-2048 / 采样" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="70" width="136" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_18" value="FlashMLA Attention (BF16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1084" y="70" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_19" value="一、MTP 单层内部结构 (model.layers.61 · 自回归草稿)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="24" y="106" width="816" height="830" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_20" value="&lt;b&gt;共享 LM-Head (shared_head.head)&lt;/b&gt;  [129280, 7168] BF16 (1.853 GB)&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;输出 logits [B, 1, 129280] → 采样 draft_tok_i&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="124" y="142" width="476" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_21" value="shared_head.norm RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="222" y="212" width="280" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_22" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="349" y="260" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_23" value="&lt;b&gt;MoE (256E top-8 FP8 + 1 Shared FP8)&lt;/b&gt;&lt;br/&gt;Router [256, 7168] BF16 · 256E = 11.277 GB (top-8 = 352.4 MB)&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;与主干 L3–60 同构 (inter=2048, FP8 128×128 SF)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="124" y="306" width="476" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_24" value="post_attention_layernorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="222" y="382" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_25" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="349" y="428" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_26" value="&lt;b&gt;MLA + DSA (Top-2048 · FlashMLA MQA 吸收态)&lt;/b&gt;&lt;br/&gt;MLA 187.2 MB + Idx 14.4 MB · 1.64 GFlops (@128K)&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;步 1..k-1 可选 skip_topk 复用步 0 索引&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="72" y="476" width="420" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_27" value="&lt;b&gt;MTP KV Cache (L61)&lt;/b&gt;&lt;br/&gt;Main 656 B + Idx 132 B&lt;br/&gt;&lt;b&gt;+788 B/tok (+1.64%)&lt;/b&gt;&lt;br/&gt;128K: +0.103 GB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="554" y="470" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_28" value="input_layernorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="184" y="562" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_29" value="&lt;b&gt;Linear eh_proj&lt;/b&gt;  W[7168, 14336] BF16 (205.5 MB, 无 FP8 scale)&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;Concat [e_t, h_{t-1}] (14336) → 投影回 7168&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="108" y="616" width="496" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_30" value="enorm RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="702" width="232" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_31" value="hnorm RMSNorm [7168] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="396" y="702" width="232" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_32" value="&lt;b&gt;共享 Embedding (主干)&lt;/b&gt;&lt;br/&gt;e_t [B, 1, 7168] BF16&lt;br/&gt;&lt;font style='font-size:9px'&gt;pos=0 时置零&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6366F1;strokeColor=#4338CA;fontColor=#FFFFFF;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="774" width="232" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_33" value="&lt;b&gt;Prev Hidden h_{t-1}&lt;/b&gt;&lt;br/&gt;[B, 1, 7168] BF16&lt;br/&gt;&lt;font style='font-size:9px'&gt;来自主干 L60 或上一步 MTP&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="396" y="774" width="232" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_34" value="静态额外权重汇总 (剔除复用 Embed / LM-Head)：256E 11.277 GB + eh_proj 205.5 MB + MLA 187.2 MB + Shared 44.1 MB + Idx/Gate/Norm 18.2 MB = &lt;b&gt;11.732 GB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=9.8;fillColor=#EFF6FF;strokeColor=#93C5FD;" vertex="1" parent="1">
+          <mxGeometry x="54" y="858" width="756" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_32" target="v32_mtp_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_33" target="v32_mtp_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_37" value="e_t" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_30" target="v32_mtp_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_38" value="h_{t-1}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_31" target="v32_mtp_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_29" target="v32_mtp_28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.55;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_28" target="v32_mtp_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_41" value="读/写" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_27" target="v32_mtp_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_26" target="v32_mtp_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_25" target="v32_mtp_24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_24" target="v32_mtp_23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_23" target="v32_mtp_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_22" target="v32_mtp_21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_21" target="v32_mtp_20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_48" value="k&gt;1 自回归反馈" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_21" target="v32_mtp_33">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="796" y="226" />
+              <mxPoint x="796" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_mtp_49" value="二、MTP 投机解码闭环（自回归 k 步 Draft + 并行 q_ver=k+1 步 Verify）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FEF9;strokeColor=#16A34A;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#15803D;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="864" y="106" width="752" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_50" value="&lt;b&gt;1. 主干并行验证&lt;/b&gt;&lt;br/&gt;61 层跑 q_ver = k+1 tok&lt;br/&gt;权重仅读 1 次 (B 大时)&lt;br/&gt;产出 L60 hidden + logits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="162" width="206" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_51" value="&lt;b&gt;2. MTP 自回归循环 ×k&lt;/b&gt;&lt;br/&gt;串行跑 k 步 (每次 1 tok)&lt;br/&gt;每步含 L61 + LM-Head&lt;br/&gt;单步算力 4.31 G (@128K)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1138" y="162" width="206" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_52" value="&lt;b&gt;3. 拒绝采样 &amp;amp; 提交&lt;/b&gt;&lt;br/&gt;接受 1..k+1 个 token&lt;br/&gt;MTP-1: AL ≈ 1.80&lt;br/&gt;MTP-3: AL ≈ 2.60" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1388" y="162" width="206" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_53" value="h_60" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_50" target="v32_mtp_51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_54" value="k draft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_51" target="v32_mtp_52">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_55" value="下一轮 (q_ver=k+1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v32_mtp_52" target="v32_mtp_50">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1491" y="276" />
+              <mxPoint x="991" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v32_mtp_56" value="&lt;b&gt;单步 Draft 开销与 Prefill 影响&lt;/b&gt;&lt;br/&gt;• 单步 Draft 访存 (B=1): &lt;b&gt;2.661 GB&lt;/b&gt; (含共享 LM-Head 1.853 GB + top-8 352 MB)；B=64 摊薄至 0.212 GB/seq&lt;br/&gt;• 单步 Draft 算力 (@128K): &lt;b&gt;4.305 GFlops&lt;/b&gt; (GEMM 2.660 G + MLA 0.570 G + Idx 1.074 G)&lt;br/&gt;• Prefill 同步开销: 为初始化 L61 KV 需多跑 1 层 → 权重 +11.73 GB/step，KV 与算力均增 &lt;b&gt;+1.64%&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fontSize=10;fillColor=#F0FDF4;strokeColor=#86EFAC;" vertex="1" parent="1">
+          <mxGeometry x="888" y="314" width="706" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_57" value="三、开启 MTP 前后核心指标变化（@128K，按每有效接受 token 摊薄 ÷ AL）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12.5;fontStyle=1;fontColor=#B45309;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="864" y="488" width="752" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_58" value="&lt;b&gt;1. 静态显存与 KV 容量变化&lt;/b&gt;&lt;br/&gt;权重: &lt;b&gt;+11.732 GB&lt;/b&gt; (全 256 专家) · Global KV: 48,068 → &lt;b&gt;48,856 B/tok (+1.64%)&lt;/b&gt; · 128K 容量: 6.300 → &lt;b&gt;6.404 GB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="534" width="706" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_59" value="&lt;b&gt;2. MTP-1 标准模式 (k=1, 验证 q_ver=2, AL≈1.80)&lt;/b&gt;&lt;br/&gt;• 权重访存/tok: B=1 38.55 → &lt;b&gt;34.25 GB (-11.2%)&lt;/b&gt; | B=64 10.50 → &lt;b&gt;5.95 GB (-43.3%)&lt;/b&gt;&lt;br/&gt;• KV 访存/tok: 1.137 → &lt;b&gt;0.642–0.688 GB (-43.5%)&lt;/b&gt; · 算力/tok: 138.8 → &lt;b&gt;156.7 G (+12.8%)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="606" width="706" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_60" value="&lt;b&gt;3. MTP-3 复用模式 (k=3, 验证 q_ver=4, AL≈2.60)&lt;/b&gt;&lt;br/&gt;• 权重访存/tok: B=1 38.55 → &lt;b&gt;41.48 GB (+7.6%，专家扩散)&lt;/b&gt; | B=64 10.50 → &lt;b&gt;4.28 GB (-59.2%)&lt;/b&gt;&lt;br/&gt;• KV 访存/tok: 1.137 → &lt;b&gt;0.459–0.554 GB (-59.6%)&lt;/b&gt; · 算力/tok: 138.8 → &lt;b&gt;218.6 G (+57.4%)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="702" width="706" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v32_mtp_61" value="&lt;b&gt;4. 核心工程结论（自回归 MTP 局限 → 催生 V4 DSpark）&lt;/b&gt;&lt;br/&gt;大并发 (B≥32) 下 MTP 可省 &lt;b&gt;43%–59% HBM 带宽&lt;/b&gt;；但 k&gt;1 时须串行跑 k 次完整 L61 + LM-Head，小 batch 权重膨胀且延迟叠加，V4/V4.1 因此演进为 1 次并行块草稿的 DSpark。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=10;arcSize=8;fillColor=#FFFBEB;strokeColor=#F59E0B;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="888" y="798" width="706" height="114" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
