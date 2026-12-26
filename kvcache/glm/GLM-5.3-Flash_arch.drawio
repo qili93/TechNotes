@@ -1,0 +1,651 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="GLM-Blackwell-Arch-Generator" version="24.7.17">
+  <diagram id="glm53f_arch" name="1-整体架构">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1640" pageHeight="1060" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="glm53f_arch_11" value="GLM-5.3-Flash (320B-A18B) 整体架构 — 34 KDA + 11 DSA(NoPE, kpool=4) + 4-Stream mHC" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=19.5;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_12" value="45 层文本主干 (3 Dense + 42 MoE 288E top8) + 24L ViT · 源码实证: 34L KDA &amp;amp; 11L kv_b/Idx 为 BF16 · Blackwell TRT-LLM FP8 KV (512B)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1600" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_13" value="FP8 (MoE/Dense/4 DSA, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="70" width="174" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_14" value="BF16 (34 KDA/kv_b/Idx, 1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="492" y="70" width="178" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_15" value="FP32 / TF32 (mHC/KDA, 2.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="678" y="70" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_16" value="TRT-LLM FP8 KV (512B/33B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="862" y="70" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_17" value="KDA State (147.6 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="70" width="142" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_18" value="DSA kpool=4 Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="70" width="132" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_19" value="3:1 混合层循环 (L3–44: 31 KDA + 11 DSA, 全 MoE)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1D4ED8;arcSize=4;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="26" y="250" width="344" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_20" value="Dense KDA Block × 3 层 (L0–2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B45309;arcSize=4;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="26" y="560" width="344" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_21" value="&lt;b&gt;1× MTP Layer (L45, 7.55 GB)&lt;/b&gt;&lt;br/&gt;DSA NoPE kpool=4 + 288E MoE · &lt;b&gt;无 mHC!&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#334155;strokeWidth=1.3;dashed=1;dashPattern=5 4;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="46" y="110" width="304" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_22" value="&lt;b&gt;LM-Head&lt;/b&gt; [154880, 4096] BF16 (1.269 GB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="46" y="166" width="304" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_23" value="4-Stream Contract → Final RMSNorm [4096]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="46" y="210" width="304" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_24" value="4-Stream mHC Mix (TF32 [16384,24])" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="282" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_25" value="&lt;b&gt;MoE (288E top8 + 1 Shared)&lt;/b&gt;&lt;br/&gt;FP8 1×128 UE8M0 · inter=2048" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="322" width="276" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_26" value="4-Stream mHC Mix (TF32 [16384,24])" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="374" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_27" value="&lt;b&gt;DSA MLA-NoPE (11 层: L3,7..43)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Main 512B FP8 + kpool=4 Idx 33B&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="414" width="276" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_28" value="&lt;b&gt;KDA Linear Attn (31 层)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;BF16 投影 + FP32 State (4.34 MB/L)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="472" width="276" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_29" value="4-Stream mHC + Dense MLP (FP8)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="596" width="276" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_30" value="4-Stream mHC Mix (TF32)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="648" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_31" value="&lt;b&gt;KDA Linear Attn (L0–2, 3 层)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;BF16 投影 + Conv1d(k=4) + FP32 State&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="692" width="276" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_32" value="Expand → 4-Stream [B, S, 4, 4096]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="748" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_33" value="&lt;b&gt;Text Embed&lt;/b&gt; [154880,4096] + &lt;b&gt;24L ViT&lt;/b&gt; (BF16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6366F1;strokeColor=#4338CA;fontColor=#FFFFFF;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="46" y="814" width="304" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_34" value="Text / Image / Video Multimodal Input" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="876" width="276" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_35" value="静态主干: &lt;b&gt;322.10 GB&lt;/b&gt; (+MTP 7.55 GB)&lt;br/&gt;128K 总缓存: &lt;b&gt;0.933 GB&lt;/b&gt; (Global 0.786G + KDA 0.148G)&lt;br/&gt;实测 1.79× BF16 KV 容量 (1.672G → 0.933G)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#EFF6FF;strokeColor=#93C5FD;fontSize=9.6;" vertex="1" parent="1">
+          <mxGeometry x="36" y="926" width="324" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_34" target="glm53f_arch_33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_33" target="glm53f_arch_32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_32" target="glm53f_arch_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_31" target="glm53f_arch_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_30" target="glm53f_arch_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_29" target="glm53f_arch_28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_28" target="glm53f_arch_27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_27" target="glm53f_arch_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_26" target="glm53f_arch_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_25" target="glm53f_arch_24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_24" target="glm53f_arch_23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_23" target="glm53f_arch_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_48" value="Draft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_22" target="glm53f_arch_21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_49" value="分支 A：KDA 线性注意力 (34 层 · 源码实证全部线性投影为 BF16!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#0F766E;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="396" y="110" width="600" height="392" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_50" value="&lt;b&gt;o_proj&lt;/b&gt; [4096, 8192] &lt;b&gt;BF16&lt;/b&gt; + FusedRMSNormGated(Sigmoid)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="456" y="148" width="480" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_51" value="&lt;b&gt;KDA Delta-Rule 递推状态更新 (TMA Fused Decode / Chunkwise C=64)&lt;/b&gt;&lt;br/&gt;S_t = diag(α_t)·S_{t-1} + β_t·k_t(v_t - S_{t-1}^T k_t) · 34L 算力 0.214 G (Decode)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="432" y="212" width="528" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_52" value="&lt;b&gt;KDA Local State (固定/req)&lt;/b&gt;&lt;br/&gt;Recurrent: 64×128×128 FP32 (142.6 MB)&lt;br/&gt;Conv1d(k=4): BF16 (5.0 MB)&lt;br/&gt;&lt;b&gt;34L 合计 147.62 MB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="734" y="290" width="244" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_53" value="&lt;b&gt;Short Conv1d (k=4, FP32)&lt;/b&gt;&lt;br/&gt;+ L2 Norm (q, k)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="296" width="250" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_54" value="&lt;b&gt;Gate 投影 (BF16)&lt;/b&gt;&lt;br/&gt;f_a/f_b (decay) · g_a/g_b (out) · b_proj (β)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="360" width="250" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_55" value="&lt;b&gt;q_proj / k_proj / v_proj&lt;/b&gt; [8192, 4096] × 3 · &lt;b&gt;全部 BF16!&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;34 层 KDA 线性权重合计 4.644 B (9.373 GB BF16, 占 B=1 总权重 41.5%!)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="430" width="554" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_56" value="Q,K,V" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_55" target="glm53f_arch_53">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="408" y="456" />
+              <mxPoint x="408" y="318" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="glm53f_arch_57" value="x [4096]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_55" target="glm53f_arch_54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_58" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_53" target="glm53f_arch_51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_59" value="α, β, g" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.55;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_54" target="glm53f_arch_51">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="704" y="382" />
+              <mxPoint x="704" y="274" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="glm53f_arch_60" value="读/写 147.6 MB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_52" target="glm53f_arch_51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_61" value="O [64,128]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_51" target="glm53f_arch_50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_62" value="4-Stream mHC (45 层) &amp;amp; 288E MoE (42 层)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#7E22CE;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="110" width="598" height="392" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_63" value="&lt;b&gt;4-Stream mHC (Manifold-Constrained Hyper-Connections)&lt;/b&gt;&lt;br/&gt;• 4 条并行残差流 [B, S, 4, 4096]，Sinkhorn 20 次迭代保双随机流形&lt;br/&gt;• 权重 hc_attn_fn / hc_ffn_fn: [16384, 24] &lt;b&gt;FP32&lt;/b&gt; (45 层合计 0.142 GB)&lt;br/&gt;• SM100 TF32 Tensor Core 吞吐 0.5× BF16 (成本系数 2.0, 0.142 GFlops)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1038" y="148" width="554" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_64" value="&lt;b&gt;MoE 288E top-8 + 1 Shared (42 层 · flashinfer_trtllm)&lt;/b&gt;&lt;br/&gt;• 全部 288 路由 + 1 共享专家均为 &lt;b&gt;FP8 128×128 → SM100 1×128 UE8M0&lt;/b&gt;&lt;br/&gt;• 42L 路由 (top-8): 8.456 B (&lt;b&gt;8.522 GB&lt;/b&gt;, 8.456 G) · 共享: 1.057 B (1.065 GB)&lt;br/&gt;• Router Gate: [288, 4096] BF16 + FP32 bias (0.099 GB)&lt;br/&gt;• Clamped SwiGLU (swiglu_limit=10.0) · Dense L0–2: inter=12288 FP8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1038" y="270" width="554" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_65" value="&lt;b&gt;Blackwell SM100 核心总览 (@128K)&lt;/b&gt;&lt;br/&gt;• B=1 权重: &lt;b&gt;22.56 GB&lt;/b&gt; (BF16/FP32 占 &lt;b&gt;50.5%&lt;/b&gt;!) | B=64: &lt;b&gt;5.01 GB&lt;/b&gt;&lt;br/&gt;• Decode KV+State: &lt;b&gt;206.7 MB&lt;/b&gt; | Decode 算力: &lt;b&gt;27.11 G&lt;/b&gt;&lt;br/&gt;• Prefill 算力 @128K (MHA): &lt;b&gt;3,099.4 TFlops&lt;/b&gt; (1M KV 仅 6.43 GB!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFFFF;strokeColor=#DDD6FE;fontSize=9.7;" vertex="1" parent="1">
+          <mxGeometry x="1038" y="404" width="554" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_66" value="分支 B：DSA MLA-NoPE + kpool=4 压缩稀疏注意力 (仅 11 层: L3,7,11,...,43)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="396" y="522" width="1218" height="512" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_67" value="&lt;b&gt;o_proj&lt;/b&gt; [4096, 16384] &lt;b&gt;FP8 1×128&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="544" y="560" width="290" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_68" value="&lt;b&gt;TRT-LLM / FlashMLA Sparse Attention (NoPE, qk_rope=0)&lt;/b&gt;&lt;br/&gt;Decode MQA 吸收 (dim 512+512=1024) · 11L 仅 2.953 GFlops" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="448" y="616" width="482" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_69" value="&lt;b&gt;q_b_proj&lt;/b&gt; [16384, 1536] &lt;b&gt;FP8&lt;/b&gt;&lt;br/&gt;64 heads × 256 NoPE (无 RoPE!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="690" width="236" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_70" value="&lt;b&gt;kv_b_proj&lt;/b&gt; [32768, 512] &lt;b&gt;BF16!&lt;/b&gt;&lt;br/&gt;源码实证无 scale_inv (0.369 GB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="706" y="690" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_71" value="&lt;b&gt;q_a_proj&lt;/b&gt; [1536, 4096] &lt;b&gt;FP8&lt;/b&gt;&lt;br/&gt;+ q_a_layernorm [1536]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="424" y="766" width="236" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_72" value="&lt;b&gt;Main KV Cache (Raw FP8 NoPE)&lt;/b&gt;&lt;br/&gt;512 FP8 = &lt;b&gt;512 B/tok&lt;/b&gt; (TRT-LLM 默认)&lt;br/&gt;11L 仅 5,632 B/tok (FlashMLA: 528B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="706" y="760" width="240" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_73" value="&lt;b&gt;kv_a_proj_with_mqa&lt;/b&gt; [512, 4096] &lt;b&gt;FP8&lt;/b&gt;&lt;br/&gt;+ kv_a_layernorm (无 k_rope!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="706" y="846" width="240" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_74" value="x_norm [B, S, 4096] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="554" y="924" width="224" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_75" value="仅 11 个 DSA 层存 Main KV + 取消 RoPE + FP8 量化 → Global KV 压至 5,995 B/tok (GLM-5.3 的 1/9!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=9.5;" vertex="1" parent="1">
+          <mxGeometry x="424" y="970" width="526" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_76" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_74" target="glm53f_arch_71">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_77" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_74" target="glm53f_arch_73">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_78" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_71" target="glm53f_arch_69">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_79" value="写 512 B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_73" target="glm53f_arch_72">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_80" value="Top-2048" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_72" target="glm53f_arch_70">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_81" value="Q_nope" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_69" target="glm53f_arch_68">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_82" value="K,V" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_70" target="glm53f_arch_68">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_83" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_68" target="glm53f_arch_67">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_84" value="DSA kpool=4 池化 Indexer (11 层全 Full · wk/wq_b 为 BF16!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B45309;arcSize=4;fontSize=10.8;" vertex="1" parent="1">
+          <mxGeometry x="996" y="558" width="594" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_85" value="&lt;b&gt;池粒度 Top-512 池选择 (= 2,048 tokens) + Always Select Tail&lt;/b&gt;&lt;br/&gt;128K 仅扫 32,768 池 (47.58 MB, 1.48 GFlops)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="598" width="542" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_86" value="&lt;b&gt;FP8 MQA Logits 打分 (吞吐 0.5)&lt;/b&gt;&lt;br/&gt;q_idx [32, 128] FP8 @ k_pool [seq/4, 128]^T FP8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="672" width="542" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_87" value="&lt;b&gt;indexer.wq_b + weights_proj&lt;/b&gt;&lt;br/&gt;&lt;b&gt;BF16 (未量化)&lt;/b&gt; · 32×128" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="748" width="250" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_88" value="&lt;b&gt;Pooled Idx K Cache (FP8)&lt;/b&gt;&lt;br/&gt;132 B/池 ÷ 4 = &lt;b&gt;33 B/tok&lt;/b&gt;&lt;br/&gt;+ 22.5 KB/req raw tail" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1304" y="742" width="260" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_89" value="&lt;b&gt;index_kpool_compress (kpool=4)&lt;/b&gt;&lt;br/&gt;wk &lt;b&gt;BF16&lt;/b&gt; + APE/Gate 每 4 tok 压 1 池" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1304" y="834" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_90" value="&lt;b&gt;kpool=4 vs IndexShare&lt;/b&gt;：GLM-5.3-Flash 仅有 11 个 DSA 层，故不跨层共享，改用时间维 4:1 池化压缩，单层 Indexer 扫描降 4×，全模型扫描仅为 GLM-5.3 的 13.1%！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFBEB;strokeColor=#F59E0B;fontSize=9.6;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="910" width="542" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_91" value="每4tok写1池" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_89" target="glm53f_arch_88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_92" value="q_idx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_87" target="glm53f_arch_86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_93" value="seq/4 扫描" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_88" target="glm53f_arch_86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_94" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803D;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_86" target="glm53f_arch_85">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_arch_95" value="512 池→2048 tok" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803D;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_arch_85" target="glm53f_arch_68">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="976" y="622" />
+              <mxPoint x="976" y="639" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="glm53f_dec" name="2-Decode计算流">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="940" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="glm53f_dec_11" value="GLM-5.3-Flash Decode 单步计算与访存流图 (seq_q = 1, @128K · Blackwell SM100)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=19.5;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1560" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_12" value="34L KDA TMA Fused Decode + 11L TRT-LLM FP8 DSA · 权重 B=1 22.565 GB (BF16 占 50.5%) / B=64 5.013 GB · KV+State 206.7 MB · 算力 27.11 G" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1560" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_13" value="FP8 (MoE/Dense/4 DSA, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="70" width="174" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_14" value="BF16 (34 KDA/kv_b/Idx, 1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="472" y="70" width="178" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_15" value="FP32 / TF32 (mHC/KDA, 2.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="658" y="70" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_16" value="TRT-LLM FP8 KV (512B/33B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="842" y="70" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_17" value="KDA State (147.6 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="70" width="142" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_18" value="DSA kpool=4 Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="70" width="132" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_19" value="路径 A：34 层 KDA 线性层 Decode 流 (权重 9.373 GB BF16 + State 147.62 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#0F766E;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="28" y="114" width="756" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_20" value="&lt;b&gt;mHC Pre&lt;/b&gt;&lt;br/&gt;4→1 流 TF32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="48" y="166" width="122" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_21" value="&lt;b&gt;Fused qkvbfg_a&lt;/b&gt;&lt;br/&gt;BF16 (34L 9.37 GB)&lt;br/&gt;算力 9.36 G" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="198" y="160" width="166" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_22" value="&lt;b&gt;TMA Fused KDA&lt;/b&gt;&lt;br/&gt;读/写 FP32 State&lt;br/&gt;&lt;b&gt;147.62 MB&lt;/b&gt; · 0.214 G" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="394" y="160" width="174" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_23" value="&lt;b&gt;o_proj (BF16)&lt;/b&gt;&lt;br/&gt;+ mHC Post (4 流)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="598" y="166" width="164" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_24" value="B200/B300 上 TMA 融合 KDA Decode 支持任意 Decode Batch，单次流式更新 FP32 递推状态 (占 128K 总 KV+State 流量的 71.4%)！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=9.6;" vertex="1" parent="1">
+          <mxGeometry x="48" y="256" width="714" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_dec_20" target="glm53f_dec_21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_26" value="q,k,v,α,β" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_dec_21" target="glm53f_dec_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_27" value="O" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_dec_22" target="glm53f_dec_23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_28" value="路径 B：11 层 DSA MLA-NoPE Decode 流 (FP8 512B + kpool=4 33B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="28" y="342" width="756" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_29" value="&lt;b&gt;q_a/q_b/kv_a&lt;/b&gt;&lt;br/&gt;FP8 1×128&lt;br/&gt;(11L 1.12 GB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="48" y="392" width="134" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_30" value="&lt;b&gt;kpool=4 Idx 扫&lt;/b&gt;&lt;br/&gt;32K 池 × 132 B&lt;br/&gt;&lt;b&gt;47.58 MB&lt;/b&gt; · 1.48 G" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="210" y="392" width="152" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_31" value="&lt;b&gt;TRT-LLM Sparse&lt;/b&gt;&lt;br/&gt;读 Top-2048 × 512B&lt;br/&gt;&lt;b&gt;11.53 MB&lt;/b&gt; · 2.95 G" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="390" y="392" width="168" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_32" value="&lt;b&gt;kv_b(BF16)+o(FP8)&lt;/b&gt;&lt;br/&gt;+ mHC Post" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="586" y="392" width="176" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_33" value="NoPE 取消 RoPE 维度，TRT-LLM Raw FP8 仅 512 B/tok，11 层 Main KV 读取仅 11.53 MB（仅为 GLM-5.3 的 1/9）！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=9.6;" vertex="1" parent="1">
+          <mxGeometry x="48" y="480" width="714" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_34" value="c_Q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_dec_29" target="glm53f_dec_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_35" value="512 池" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803D;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_dec_30" target="glm53f_dec_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_36" value="O_lat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_dec_31" target="glm53f_dec_32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_37" value="共享主干：42L MoE (288E top-8) + 3L Dense + LM-Head" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FEF9;strokeColor=#16A34A;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#15803D;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="808" y="114" width="764" height="442" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_38" value="&lt;b&gt;Router Gate&lt;/b&gt; [288, 4096] BF16 (+FP32 bias) · 42L = 0.099 GB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="834" y="154" width="712" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_39" value="&lt;b&gt;42L MoE (288E top-8 + 1 Shared, flashinfer_trtllm FP8 1×128) + 3L Dense&lt;/b&gt;&lt;br/&gt;• B=1 权重: 路由 &lt;b&gt;8.522 GB&lt;/b&gt; + 共享 1.065 GB + Dense 0.457 GB = &lt;b&gt;10.044 GB&lt;/b&gt;&lt;br/&gt;• 算力 (FP8 0.5): 路由 8.456 G + 共享 1.057 G + Dense 0.453 G = &lt;b&gt;9.966 GFlops&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="834" y="208" width="712" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_40" value="&lt;b&gt;4-Stream Contract → Final Norm → LM-Head [154880, 4096] BF16&lt;/b&gt;&lt;br/&gt;权重 1.269 GB | 算力 1.269 GFlops → 采样 next_token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="834" y="302" width="712" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_41" value="&lt;b&gt;为什么实际 B=1 权重 (22.57 GB) 比旧文档全 FP8 估算高 34%？&lt;/b&gt;&lt;br/&gt;• 量化 FP8 权重 (MoE + Dense + 4 DSA 投影): 11.073 B → &lt;b&gt;11.160 GB&lt;/b&gt; (1.0078 B/p)&lt;br/&gt;• 未量化 BF16/FP32 权重 (&lt;b&gt;34L KDA 9.37G&lt;/b&gt; + LM-Head 1.27G + kv_b/Idx 0.52G + mHC 0.14G + Gate 0.10G): &lt;b&gt;11.405 GB (50.5%!)&lt;/b&gt;&lt;br/&gt;• 但随并发升至 &lt;b&gt;B=64&lt;/b&gt;，全部 BF16 KDA 权重按 1/64 摊薄至仅 0.15 GB/tok，总权重直降至 &lt;b&gt;5.013 GB/tok&lt;/b&gt;！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FEFCE8;strokeColor=#FACC15;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="834" y="376" width="712" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_42" value="Blackwell SM100 Decode 全指标分解 (@128K)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#7E22CE;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="28" y="580" width="1544" height="334" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_43" value="&lt;b&gt;① KV + State 访存标度&lt;/b&gt;&lt;br/&gt;• 常量 DSA Main (11L×2048×512B): 11.53 MB&lt;br/&gt;• 常量 KDA State (34L 读 1 次): &lt;b&gt;147.62 MB&lt;/b&gt;&lt;br/&gt;• 变量 Idx kpool=4 (11L×S/4×132B): &lt;b&gt;47.58 MB&lt;/b&gt; (@128K)&lt;br/&gt;• 8K: 162.1 MB | 32K: 171.0 MB | &lt;b&gt;128K: 206.7 MB&lt;/b&gt; | 1M: 539.8 MB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=10;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="52" y="622" width="480" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_44" value="&lt;b&gt;② Batch 摊薄效应 (@128K, 288E 在 B=36 饱和)&lt;/b&gt;&lt;br/&gt;• B=1  : 路由 8.52 + 非路由 14.04 + KV 0.21 = &lt;b&gt;22.77 GB&lt;/b&gt;&lt;br/&gt;• B=8  : 路由 8.52 + 非路由 1.76 + KV 0.21 = &lt;b&gt;10.48 GB&lt;/b&gt;&lt;br/&gt;• B=32 : 路由 8.52 + 非路由 0.44 + KV 0.21 = &lt;b&gt;9.17 GB&lt;/b&gt;&lt;br/&gt;• B=64 : 路由 4.79 + 非路由 0.22 + KV 0.21 = &lt;b&gt;5.22 GB&lt;/b&gt;&lt;br/&gt;• B=256: 路由 1.20 + 非路由 0.06 + KV 0.21 = &lt;b&gt;1.46 GB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=10;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="560" y="622" width="480" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_dec_45" value="&lt;b&gt;③ SM100 Decode 算力 (@128K) = 27.11 GFlops&lt;/b&gt;&lt;br/&gt;• 常量 GEMM: &lt;b&gt;22.46 G&lt;/b&gt; (KDA BF16 9.36 + MoE FP8 9.97 + DSA/Head/mHC 3.13)&lt;br/&gt;• 常量 DSA MLA-NoPE (BF16): &lt;b&gt;2.95 G&lt;/b&gt;&lt;br/&gt;• 常量 KDA 递推 (34L): &lt;b&gt;0.214 G&lt;/b&gt;&lt;br/&gt;• 变量 DSA Idx (kpool=4, FP8): &lt;b&gt;1.48 G&lt;/b&gt; (@128K)&lt;br/&gt;• 4K: 25.67 G | 128K: &lt;b&gt;27.11 G&lt;/b&gt; | 1M: 37.44 G" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=10;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1068" y="622" width="480" height="268" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="glm53f_pf" name="3-Prefill计算流">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="glm53f_pf_11" value="GLM-5.3-Flash Prefill 计算与访存流图 (S = 128K · Blackwell SM100)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=19.5;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1560" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_12" value="34L KDA Chunkwise (C=64) + 11L TRT-LLM Raw FP8 DSA (MHA 展开) · 权重/step 320.8 GB · 128K 算力 3,099.4 TFlops" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1560" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_13" value="FP8 (MoE/Dense/4 DSA, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="70" width="174" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_14" value="BF16 (34 KDA/kv_b/Idx, 1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="472" y="70" width="178" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_15" value="FP32 / TF32 (mHC/KDA, 2.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="658" y="70" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_16" value="TRT-LLM FP8 KV (512B/33B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="842" y="70" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_17" value="KDA State (147.6 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="70" width="142" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_18" value="DSA kpool=4 Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="70" width="132" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_19" value="路径 A：34 层 KDA Chunkwise Prefill (C = 64)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#0F766E;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="28" y="114" width="756" height="338" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_20" value="&lt;b&gt;1. BF16 投影 (34L)&lt;/b&gt;&lt;br/&gt;q/k/v/f/g/b + o_proj&lt;br/&gt;128K GEMM: 1,226.7 T" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="52" y="164" width="210" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_21" value="&lt;b&gt;2. Chunkwise 并行 (C=64)&lt;/b&gt;&lt;br/&gt;块内并行 + 块间 FP32 状态传递&lt;br/&gt;0.250 G/tok → &lt;b&gt;32.7 T&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="296" y="164" width="228" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_22" value="&lt;b&gt;3. State 流量摊薄&lt;/b&gt;&lt;br/&gt;每 64 tok 传 1 次 147.6 MB&lt;br/&gt;= &lt;b&gt;2.307 MB/tok&lt;/b&gt; (O(1)!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="558" y="164" width="202" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_23" value="KDA 线性复杂度 O(S)：即便在 1M 上下文，34 层 KDA Chunkwise 核心计算也仅 261.7 TFlops（远小于注意力二次项）！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="52" y="272" width="708" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_24" value="路径 B：11 层 DSA MLA-NoPE + kpool=4 Prefill (TRT-LLM FP8)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="808" y="114" width="764" height="338" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_25" value="&lt;b&gt;1. kpool=4 因果 Indexer&lt;/b&gt;&lt;br/&gt;11L × S²/(2×4) · FP8 0.5&lt;br/&gt;128K: &lt;b&gt;96.76 T&lt;/b&gt; (省 75%!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="832" y="164" width="218" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_26" value="&lt;b&gt;2. MHA 非吸收 (NoPE)&lt;/b&gt;&lt;br/&gt;dim=256+256=512 (BF16)&lt;br/&gt;128K: &lt;b&gt;192.07 T&lt;/b&gt; (vs MQA 384T)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="164" width="228" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_27" value="&lt;b&gt;3. Raw FP8 直接读写&lt;/b&gt;&lt;br/&gt;TRT-LLM 直读 512 B/tok&lt;br/&gt;128K KV: &lt;b&gt;37.6 MB/tok&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1338" y="164" width="210" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_28" value="42L 全饱和 288E MoE + 3L Dense 权重/step = &lt;b&gt;320.83 GB&lt;/b&gt; (128K 摊薄至仅 2.45 MB/tok)；末尾 1-tok LM-Head 仅 0.0013 TFlops。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="832" y="272" width="716" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_29" value="Prefill 4K → 1M 标度总览 (Blackwell SM100)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#7E22CE;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="28" y="476" width="1544" height="396" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_30" value="&lt;b&gt;4K&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;总算力 (MHA)&lt;/b&gt;&lt;br/&gt;&lt;b&gt;92.5 T&lt;/b&gt;&lt;br/&gt;• GEMM: 86.8 T&lt;br/&gt;• DSA MHA: 4.5 T&lt;br/&gt;• KDA Chunk: 1.0 T&lt;br/&gt;• Idx kpool4: 0.1 T&lt;br/&gt;&lt;br/&gt;&lt;b&gt;KV+KDA 流量&lt;/b&gt;&lt;br/&gt;• 每tok: &lt;b&gt;11.7 MB&lt;/b&gt;&lt;br/&gt;• 单步: &lt;b&gt;0.05 TB&lt;/b&gt;&lt;br/&gt;• 权重占比: 87.00%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="48" y="520" width="240" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_31" value="&lt;b&gt;16K&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;总算力 (MHA)&lt;/b&gt;&lt;br/&gt;&lt;b&gt;375.5 T&lt;/b&gt;&lt;br/&gt;• GEMM: 347.2 T&lt;br/&gt;• DSA MHA: 22.7 T&lt;br/&gt;• KDA Chunk: 4.1 T&lt;br/&gt;• Idx kpool4: 1.5 T&lt;br/&gt;&lt;br/&gt;&lt;b&gt;KV+KDA 流量&lt;/b&gt;&lt;br/&gt;• 每tok: &lt;b&gt;16.1 MB&lt;/b&gt;&lt;br/&gt;• 单步: &lt;b&gt;0.26 TB&lt;/b&gt;&lt;br/&gt;• 权重占比: 54.88%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="520" width="240" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_32" value="&lt;b&gt;64K&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;总算力 (MHA)&lt;/b&gt;&lt;br/&gt;&lt;b&gt;1,524.8 T&lt;/b&gt;&lt;br/&gt;• GEMM: 1,389.0 T&lt;br/&gt;• DSA MHA: 95.2 T&lt;br/&gt;• KDA Chunk: 16.4 T&lt;br/&gt;• Idx kpool4: 24.2 T&lt;br/&gt;&lt;br/&gt;&lt;b&gt;KV+KDA 流量&lt;/b&gt;&lt;br/&gt;• 每tok: &lt;b&gt;25.6 MB&lt;/b&gt;&lt;br/&gt;• 单步: &lt;b&gt;1.68 TB&lt;/b&gt;&lt;br/&gt;• 权重占比: 16.07%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="552" y="520" width="240" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_33" value="&lt;b&gt;128K&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;总算力 (MHA)&lt;/b&gt;&lt;br/&gt;&lt;b&gt;3,099.4 T&lt;/b&gt;&lt;br/&gt;• GEMM: 2,778.0 T&lt;br/&gt;• DSA MHA: 192.0 T&lt;br/&gt;• KDA Chunk: 32.7 T&lt;br/&gt;• Idx kpool4: 96.8 T&lt;br/&gt;&lt;br/&gt;&lt;b&gt;KV+KDA 流量&lt;/b&gt;&lt;br/&gt;• 每tok: &lt;b&gt;37.5 MB&lt;/b&gt;&lt;br/&gt;• 单步: &lt;b&gt;4.92 TB&lt;/b&gt;&lt;br/&gt;• 权重占比: 6.12%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.6;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="804" y="520" width="240" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_34" value="&lt;b&gt;256K&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;总算力 (MHA)&lt;/b&gt;&lt;br/&gt;&lt;b&gt;6,393.9 T&lt;/b&gt;&lt;br/&gt;• GEMM: 5,555.9 T&lt;br/&gt;• DSA MHA: 385.5 T&lt;br/&gt;• KDA Chunk: 65.4 T&lt;br/&gt;• Idx kpool4: 387.0 T&lt;br/&gt;&lt;br/&gt;&lt;b&gt;KV+KDA 流量&lt;/b&gt;&lt;br/&gt;• 每tok: &lt;b&gt;61.4 MB&lt;/b&gt;&lt;br/&gt;• 单步: &lt;b&gt;16.09 TB&lt;/b&gt;&lt;br/&gt;• 权重占比: 1.95%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="1056" y="520" width="240" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_pf_35" value="&lt;b&gt;1024K&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;总算力 (MHA)&lt;/b&gt;&lt;br/&gt;&lt;b&gt;30,224.3 T&lt;/b&gt;&lt;br/&gt;• GEMM: 22,223.6 T&lt;br/&gt;• DSA MHA: 1,546.6 T&lt;br/&gt;• KDA Chunk: 261.7 T&lt;br/&gt;• Idx kpool4: 6,192.5 T&lt;br/&gt;&lt;br/&gt;&lt;b&gt;KV+KDA 流量&lt;/b&gt;&lt;br/&gt;• 每tok: &lt;b&gt;204.2 MB&lt;/b&gt;&lt;br/&gt;• 单步: &lt;b&gt;214.07 TB&lt;/b&gt;&lt;br/&gt;• 权重占比: 0.15%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="1308" y="520" width="240" height="330" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="glm53f_mtp" name="4-MTP结构与投机流">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1640" pageHeight="960" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="glm53f_mtp_11" value="GLM-5.3-Flash MTP 结构与投机解码流图 (layers.45 · 无 mHC + 融合 KDA 验证)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=19.5;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_12" value="1 层 DSA MLA-NoPE (kpool=4) + 288E top8 MoE (静态 +7.55 GB) · KV +545 B/tok (+9.09%) · InferenceX B300 实测 K=5 AL=3.60" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1600" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_13" value="FP8 (MoE/Dense/4 DSA, 0.5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="70" width="174" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_14" value="BF16 (34 KDA/kv_b/Idx, 1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="472" y="70" width="178" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_15" value="FP32 / TF32 (mHC/KDA, 2.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="658" y="70" width="176" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_16" value="TRT-LLM FP8 KV (512B/33B)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="842" y="70" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_17" value="KDA State (147.6 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F97316;strokeColor=#C2410C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="70" width="142" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_18" value="DSA kpool=4 Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="70" width="132" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_19" value="一、MTP 单层内部结构 (model.language_model.layers.45 · 单流残差 无 mHC!)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFF;strokeColor=#3B82F6;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1D4ED8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="24" y="106" width="816" height="830" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_20" value="&lt;b&gt;共享 LM-Head&lt;/b&gt; [154880, 4096] BF16 (1.269 GB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="124" y="144" width="476" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_21" value="shared_head.norm RMSNorm [4096] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="222" y="210" width="280" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_22" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="349" y="258" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_23" value="&lt;b&gt;MoE (288E top-8 + 1 Shared · FP8 1×128 UE8M0)&lt;/b&gt;&lt;br/&gt;Router [288, 4096] BF16 · 静态 7.31 GB | top-8 202.9 MB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="124" y="304" width="476" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_24" value="post_attention_layernorm [4096] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="222" y="380" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_25" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="349" y="426" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_26" value="&lt;b&gt;DSA MLA-NoPE + kpool=4 (TRT-LLM FP8)&lt;/b&gt;&lt;br/&gt;q_a/q_b/kv_a/o FP8 + kv_b/Idx BF16&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;index_share_for_mtp_iteration=true: 步 1..4 复用步 0 Top-512 池!&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;fontColor=#FFFFFF;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=11.5;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="68" y="474" width="434" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_27" value="&lt;b&gt;MTP KV Cache (L45)&lt;/b&gt;&lt;br/&gt;Main 512 B + Idx 33 B&lt;br/&gt;&lt;b&gt;+545 B/tok (+9.09%)&lt;/b&gt;&lt;br/&gt;128K: +0.071 GB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF4444;strokeColor=#B91C1C;fontColor=#FFFFFF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="554" y="470" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_28" value="input_layernorm [4096] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="184" y="562" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_29" value="&lt;b&gt;Linear eh_proj&lt;/b&gt; W[4096, 8192] BF16 (67.1 MB)&lt;br/&gt;&lt;font style='font-size:9.5px'&gt;Concat [e_t, h_{t-1}] (8192) → 4096（直接用主干收缩后的单流）&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="108" y="616" width="496" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_30" value="enorm RMSNorm [4096] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="702" width="232" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_31" value="hnorm RMSNorm [4096] BF16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="396" y="702" width="232" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_32" value="&lt;b&gt;共享 Embedding&lt;/b&gt; [B, 1, 4096]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6366F1;strokeColor=#4338CA;fontColor=#FFFFFF;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="774" width="232" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_33" value="&lt;b&gt;Prev Hidden h_{t-1}&lt;/b&gt; [B, 1, 4096]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="396" y="774" width="232" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_34" value="静态额外权重: &lt;b&gt;+7.548 GB&lt;/b&gt; (占主干 +2.34%) · B=1 草稿访存: &lt;b&gt;1.715 GB&lt;/b&gt; · 草稿算力 (@128K): &lt;b&gt;2.12 G&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=9.8;fillColor=#EFF6FF;strokeColor=#93C5FD;" vertex="1" parent="1">
+          <mxGeometry x="50" y="858" width="764" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_32" target="glm53f_mtp_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_33" target="glm53f_mtp_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_28" target="glm53f_mtp_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_25" target="glm53f_mtp_24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_24" target="glm53f_mtp_23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_23" target="glm53f_mtp_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_22" target="glm53f_mtp_21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_21" target="glm53f_mtp_20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_43" value="e_t" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_30" target="glm53f_mtp_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_44" value="h_{t-1}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_31" target="glm53f_mtp_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_29" target="glm53f_mtp_28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_46" value="读/写" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_27" target="glm53f_mtp_26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_26" target="glm53f_mtp_25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_48" value="K=5 自回归反馈" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_21" target="glm53f_mtp_33">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="796" y="224" />
+              <mxPoint x="796" y="797" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="glm53f_mtp_49" value="二、混合注意力投机闭环（融合 KDA Verify 仅读 1 次 147.6 MB State!）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FEF9;strokeColor=#16A34A;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#15803D;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="864" y="106" width="752" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_50" value="&lt;b&gt;1. 主干并行验证 (q_ver=6)&lt;/b&gt;&lt;br/&gt;34L 融合 KDA Verify 仅读 1 次 State&lt;br/&gt;11L DSA 并行验证 6 tok&lt;br/&gt;产出收缩后 h_44" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="158" width="212" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_51" value="&lt;b&gt;2. MTP 自回归 ×5 步&lt;/b&gt;&lt;br/&gt;跑 L45 (无 mHC, 无 KDA)&lt;br/&gt;仅步 0 扫 kpool=4 Idx&lt;br/&gt;步 1..4 复用 Top-512 池" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1136" y="158" width="208" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_52" value="&lt;b&gt;3. 拒绝采样 &amp;amp; State 回滚&lt;/b&gt;&lt;br/&gt;InferenceX B300 黄金 AL:&lt;br/&gt;K=1: 1.86 | K=3: &lt;b&gt;3.00&lt;/b&gt;&lt;br/&gt;K=5: &lt;b&gt;3.60&lt;/b&gt; (默认低延迟)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#86EFAC;strokeColor=#15803D;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="158" width="212" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_53" value="h_44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_50" target="glm53f_mtp_51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_54" value="5 draft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_51" target="glm53f_mtp_52">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_55" value="下一轮验证 (q_ver=6)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Microsoft YaHei;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="glm53f_mtp_52" target="glm53f_mtp_50">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1486" y="272" />
+              <mxPoint x="994" y="272" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="glm53f_mtp_56" value="&lt;b&gt;关键红利&lt;/b&gt;：由于 34 层 KDA 状态在验证步仅读写 1 次 (147.62 MB)，MTP-5 直接把占 71% 的 KDA 状态带宽按 ÷3.60 摊薄！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fontSize=10;fillColor=#F0FDF4;strokeColor=#86EFAC;" vertex="1" parent="1">
+          <mxGeometry x="888" y="306" width="704" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_57" value="三、开启 MTP 前后核心指标变化（@128K，按 ÷ AL 摊薄至每有效接受 token）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#D97706;strokeWidth=1.4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B45309;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="864" y="468" width="752" height="468" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_58" value="&lt;b&gt;1. 关闭 MTP 基线 (AL = 1.00)&lt;/b&gt;&lt;br/&gt;权重: B=1 &lt;b&gt;22.56 GB&lt;/b&gt; | B=64 &lt;b&gt;5.01 GB&lt;/b&gt; · KV+State: &lt;b&gt;206.7 MB&lt;/b&gt; · 算力: &lt;b&gt;27.11 G&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontSize=10.5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="510" width="704" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_59" value="&lt;b&gt;2. MTP-1 (Balanced) (K=1, q_ver=2, AL=1.86)&lt;/b&gt;&lt;br/&gt;• 等效权重/tok: B=1 &lt;b&gt;17.64 GB (-21.8%)&lt;/b&gt; | B=64 &lt;b&gt;2.77 GB (-44.8%)&lt;/b&gt;&lt;br/&gt;• 等效 KV+State/tok: &lt;b&gt;114.0–120.2 MB (-44.8%~-41.8%)&lt;/b&gt; · 算力: 30.28 G (+11.7%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="580" width="704" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_60" value="&lt;b&gt;3. MTP-3 (Standard) (K=3, q_ver=4, AL=3.00)&lt;/b&gt;&lt;br/&gt;• 等效权重/tok: B=1 &lt;b&gt;17.76 GB (-21.3%)&lt;/b&gt; | B=64 &lt;b&gt;1.81 GB (-63.9%)&lt;/b&gt;&lt;br/&gt;• 等效 KV+State/tok: &lt;b&gt;71.4–82.9 MB (-65.5%~-59.9%)&lt;/b&gt; · 算力: 38.17 G (+40.8%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="674" width="704" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_61" value="&lt;b&gt;4. MTP-5 (Blackwell Low-Latency) (K=5, q_ver=6, AL=3.60)&lt;/b&gt;&lt;br/&gt;• 等效权重/tok: B=1 &lt;b&gt;20.49 GB (-9.2%)&lt;/b&gt; | B=64 &lt;b&gt;1.58 GB (-68.4%)&lt;/b&gt;&lt;br/&gt;• 等效 KV+State/tok: &lt;b&gt;60.1–76.1 MB (-70.9%~-63.2%)&lt;/b&gt; · 算力: 47.97 G (+77.0%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.4;fontFamily=Microsoft YaHei;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="888" y="768" width="704" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="glm53f_mtp_62" value="&lt;b&gt;工程结论&lt;/b&gt;：Blackwell GB300/B300 Low-Latency 配方默认开启 &lt;b&gt;MTP 5/1/6&lt;/b&gt;，同时将 B=1 权重降 9.2%、B=64 权重降 &lt;b&gt;68.4%&lt;/b&gt;、KV+KDA 流量猛降 &lt;b&gt;63%–71%&lt;/b&gt;！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Consolas,Microsoft YaHei;fontSize=9.8;arcSize=8;fillColor=#FFFBEB;strokeColor=#F59E0B;fontSize=9.8;" vertex="1" parent="1">
+          <mxGeometry x="888" y="862" width="704" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

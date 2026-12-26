@@ -1,231 +1,220 @@
-# GLM-5.3-Flash(320B-A18B)：KDA + DSA(MLA-NoPE) w/ Top2048@kpool4 + mHC
+# GLM-5.3-Flash(320B-A18B)：34 KDA + 11 DSA(MLA-NoPE, kpool=4) + 4-Stream mHC
 
-模型不含 MTP 共计 45 层：`3 Dense + 42 MoE`，注意力为 `34 KDA(linear) + 11 DSA(每 4 层 1 个，层号 3,7,11,...,43)`；GLM 系列首个原生多模态模型（本文仅计 text tower，不含 24 层 vision tower）
+> 单位约定：容量 Bytes → KB → MB → GB 与计算量 FLOPs → GFLOPs → TFLOPs 均按 1000 换算。
 
-> 与 GLM-5.3 的关系：全新训练的 base model，非同一底座。首次引入 sparse+linear 混合注意力、mHC (Manifold-Constrained Hyper-Connections, 4 残差流)；MLA 改为 NoPE (`qk_rope_head_dim=0`)；Indexer 引入 kpool=4 压缩（每 4 个 K 条目池化为 1 个存储/扫描条目，topk 在池粒度选择 2048/4=512 池）；权重同为 FP8 E4M3 block-wise (128×128) + 动态激活 (W8A8)
+> 部署精度以 **NVIDIA Blackwell (B200 / B300 / GB200 / GB300, SM100)** 官方主推部署方案（`zai-org/GLM-5.3-Flash` FP8 权重 + TRT-LLM `--kv-cache-dtype fp8_e4m3` + FlashInfer TRT-LLM MoE）为准，硬件吞吐按 SM100 实际 Tensor Core 比例折算（`FP8 W8A8 = 0.5`、`BF16 = 1.0`、`mHC TF32 = 2.0`）。
 
-## 一、缓存容量 (Bytes)
+模型不含 MTP 共计 **45 层**（`3 Dense + 42 MoE`, `288E top-8 + 1 Shared`），注意力为 **34 层 KDA 线性注意力 + 11 层 DSA (MLA-NoPE, 每 4 层 1 个: L3,7,11,...,43)**；全部 45 主干层接入 **4-Stream mHC**（`hc_mult=4, hc_sinkhorn_iters=20`）。
 
-**128K 序列 = 131072 × 11627 B + 147.62 MB(KDA 状态) = 1.672 GB**
+> **源码实证关键发现（推翻全 FP8 假设）**：核查 `repos/models/GLM-5.3-Flash-FP8/model.safetensors.index.json`（76,108 个张量，`total_size = 328.327 GB`，误差仅 `0.017%`）及 `config.json`（`1,509` 个 `modules_to_not_convert`）可知：**全部 34 层 KDA 线性投影（`q/k/v/o/f_a/f_b/g_a/g_b/b_proj`）、全部 11 层 DSA `kv_b_proj` 与 `indexer.wk/wq_b` 均无 `weight_scale_inv`，实际为 BF16**！仅 Dense MLP、MoE 专家（288E+1）及 DSA `q_a/q_b/kv_a/o_proj` 为 FP8 `128×128`。这一混合精度结构使实际 B=1 权重访存（`22.565 GB`）较全 FP8 估算高 34%。
 
-### 1.1 Main KV 缓存 (DSA/MLA-NoPE，仅 11 层) = 1024 Bytes/token
+> 口径范围：主模型 45 层文本塔；不含 1 层 MTP (`L45`, 见 1.2 节) 与 24 层视觉编码器 (`0.41 B` 参数, BF16)。
 
-KVCache 缓存 `[seq, 1, kv_lora(512)]` BF16 = 1024B/token
+## 一、部署精度（Blackwell SM100 口径）
 
-> 精度说明：`mla_use_nope=True` 且 `qk_rope_head_dim=0`，主 KV 无 RoPE 段（对比 GLM-5.3 的 1152B = 1024B + 128B rope）；模型 `dtype=bfloat16`（FP8 仅量化权重），vllm `cache_dtype=auto` 时主 KV 缓存为 BF16 = 512×2 = 1024 Bytes/token
+Blackwell（B200/B300/GB200/GB300）上 SGLang / TokenSpeed 官方默认部署 `zai-org/GLM-5.3-Flash`（FP8 `128×128` → SM100 `1×128` packed UE8M0），配合 `--dsa-prefill-backend trtllm --dsa-decode-backend trtllm --kv-cache-dtype fp8_e4m3 --moe-runner-backend flashinfer_trtllm`。相较 Hopper 的 BF16 KV + TileLang，Blackwell FP8 KV 实现实测约 **1.79× KV Token 容量**（`1.672 GB → 0.933 GB @128K`）且吞吐更高。
 
-### 1.2 Indexer K 缓存 (kpool=4 压缩，仅 11 层) = 33 Bytes/token
+### 1.1 精度总表
 
-Indexer K 缓存每池 `[1, 1, idx_dim(128)]` FP8 E4M3 = 128B + 4B scale = 132B/池，`index_kpool=4` 即每 4 token 存 1 池 = 33B/token
+| 组件 | 权重 | 激活 | 计算 | 依据 |
+| ---- | ---- | ---- | ---- | ---- |
+| Dense MLP (L0–2) & MoE 路由/共享专家 (42 层 × 288E+1) | FP8 E4M3 (ckpt `128×128` → SM100 `1×128` UE8M0) | FP8 动态 | FP8×FP8 (0.5) | `GLM-5.3-Flash-FP8/index.json` 含 `weight_scale_inv`；SGLang `flashinfer_trtllm` MoE |
+| DSA MLA `q_a` / `q_b` / `kv_a` / `o_proj` (11 层) | FP8 E4M3 (SM100 `1×128` UE8M0) | FP8 动态 | FP8×FP8 (0.5) | `GLM-5.3-Flash-FP8/index.json`（仅 4 个 DSA 线性层带 scale） |
+| **KDA 全部线性投影 (34 层)** (`q/k/v/o/f_a/f_b/g_a/g_b/b`) | **BF16 (未量化)** | BF16 | BF16 (1.0) | `config.json` 1,509 排除模块 + `glm5_next.py:678` (`The checkpoint keeps these projections BF16`) |
+| **DSA `kv_b_proj` & Indexer `wk`/`wq_b`/`weights_proj` (11 层)** | **BF16 (未量化)** | BF16 | BF16 (1.0) | `GLM-5.3-Flash-FP8/index.json` 无 `weight_scale_inv` |
+| DSA Main KV 缓存 (11 层, NoPE `qk_rope=0`) | Raw FP8 E4M3 (`512 B/tok`, TRT-LLM 默认) | — | BF16 / FP8 (1.0 折算) | SGLang `glm-5.3-flash.jsx` (`--dsa-*-backend trtllm --kv-cache-dtype fp8_e4m3`)；`dsa_backend.py:552` |
+| DSA Indexer K 缓存 (11 层, `kpool=4`) | FP8 E4M3 (`132 B/池 ÷ 4 = 33 B/tok`) | FP8 `q_idx` | FP8×FP8 (0.5) | `Glm5NextIndexerCache` (`tokens_per_state=4`, 选 512 池 = 2048 tok) |
+| KDA Local State (34 层, 固定每请求) | Recurrent **FP32** + Conv1d **BF16** | FP32 状态更新 | BF16/FP32 | `glm5_next.py` & `zrt-sim/test_glm53_kvcache_memory.py` (`4,341,760 B/层`) |
+| 4-Stream mHC (`hc_attn_fn` / `hc_ffn_fn`, 45 层) | FP32 (`[16384, 24]`) | FP32 | TF32 Tensor Core (2.0) | `glm5_next.py:1106-1120`；SM100 TF32 吞吐 = 0.5× BF16 |
+| MoE Router gate / `embed_tokens` / `lm_head` | BF16 (`gate` 输出 FP32 logits) | BF16 / FP32 | BF16 (1.0) | `config.json` `moe_router_dtype=float32` |
 
-- vllm `Glm5NextIndexerCache`：KV spec `tokens_per_state=index_kpool(4)`，缓存分配每 4 token 一个 state；topk 在池粒度运行（`select_k = index_topk // index_kpool = 512` 池 = 2048 token）
+### 1.2 MTP 投机解码部署与开关前后对比
 
-- Tail cache（每请求常数）：in-progress pool 的 raw BF16 K + gate score = `11层 × 4 slots × 2 × 128 × 2B = 22.5 KB`，不计入 per-token
+checkpoint 自带 1 层原生 MTP 层（`model.language_model.layers.45`，SGLang 以 `--speculative-algorithm EAGLE` 加载），**不含 4-Stream mHC**，采用 **DSA MLA-NoPE (`kpool=4`) + 288E+1 MoE**，且开启 `index_share_for_mtp_iteration=true`。Blackwell Low-Latency 配方默认启用 `MTP 5/1/6`。
 
-> 注意：GLM-5.3-Flash 的 11 个 DSA 层每层都有完整 indexer（`indexer_types` 全 full），没有 GLM-5.2/5.3 的 IndexShare；压缩靠的是 kpool 而不是跨层共享
+**结构与权重**
 
-### 1.3 整模型 Global KV Cache Per Token（MLA + Indexer）
+| 项 | 值 |
+| ---- | ---- |
+| 草稿层 | 1 层（`layers.45`）：DSA MLA-NoPE (`kpool=4, topk=2048`) + 288E top-8 + 1 Shared MoE + `eh_proj` (`8192→4096`)；**无 mHC** |
+| 静态权重规模 | **`7.548 GB`**（SM100 `1×128` UE8M0 运行时布局：FP8 MoE 288E+1 + FP8 DSA 4 投影 + BF16 `kv_b`/`indexer`/`eh_proj`） |
+| 单步草稿访存 (B=1) | **`1.715 GB`**（含共享 `lm_head` `1.269 GB` + 8 路由 + 1 共享 + DSA） |
+| KV 缓存增量 | 每 token **`+545 B`**（`512 B` Main + `33 B` kpool=4 Indexer，占主干 Global KV **`+9.09%`**；128K 增 `+0.071 GB`） |
+| Indexer 共享优化 | `index_share_for_mtp_iteration=true`：5 步草稿仅第 0 步全量扫描 MTP Indexer 池，其余 4 步复用 Top-512 池索引 |
+| 实测接受长度 `AL` | InferenceX SPEED-Bench (`glm-5.3-flash`, B300 vLLM MTP, coding `reasoning_effort=max`)：K=1 **`1.86`** / K=3 **`3.00`** / K=5 **`3.60`** |
+
+**开启 MTP 后的等效每接受 token 变化（@128K，按 `÷ AL` 摊薄）**
+
+| 投机模式（128K 序列） | 草稿 `K` / 验证 `q_ver` / 接受 `AL` | B=1 等效权重/tok | B=64 等效权重/tok | 等效 KV 访存/tok | 等效算力/tok |
+| --------------------- | ----------------------------------- | ---------------- | ----------------- | ---------------- | ------------ |
+| **关闭 MTP（本文主表基线）** | 0 / 1 / 1.00 | 22.565 GB | 5.013 GB | 206.73 MB | 27.11 G |
+| **MTP-1 (Balanced)** | 1 / 2 / **1.86** | **17.635 GB (-21.8%)** | **2.769 GB (-44.8%)** | **114.0–120.2 MB (-44.8%~-41.8%)** | 30.28 G (+11.7%) |
+| **MTP-3 (Standard)** | 3 / 4 / **3.00** | **17.759 GB (-21.3%)** | **1.809 GB (-63.9%)** | **71.4–82.9 MB (-65.5%~-59.9%)** | 38.17 G (+40.8%) |
+| **MTP-5 (Blackwell Low-Latency)** | 5 / 6 / **3.60** | **20.486 GB (-9.2%)** | **1.584 GB (-68.4%)** | **60.1–76.1 MB (-70.9%~-63.2%)** | 47.97 G (+77.0%) |
+
+> **GLM-5.3-Flash 开启 MTP 的独特优势**：验证步的 34 层 KDA 状态通过融合 verify kernel（`SGLANG_OPT_FUSED_KDA_VERIFY`）只需读写 1 次 `147.62 MB` 即可验证全部 `q_ver` 个草稿 token，因此 MTP-5 将 128K 等效 KV+状态访存压低 **63%–71%**，大并发权重访存骤降 **68.4%**！
+
+### 1.3 多精度口径与备选方案对比
+
+| 口径 | 静态主干权重 | 权重访存/tok (B=1) | 权重访存/tok (B=64) | Decoder 算力 @128K | Prefill 算力 @128K | 128K 总 KV+State |
+| ---- | ------------ | ------------------ | ------------------- | ------------------ | ------------------ | ---------------- |
+| **Official FP8 + TRT-LLM Raw FP8 KV (本文 Blackwell)** | 322.10 GB | **22.565 GB** | **5.013 GB** | **27.11 G** | **3,099.42 T** | **0.933 GB** |
+| Official FP8 + FlashMLA `V32_NO_ROPE` FP8 KV (528 B) | 322.10 GB | 22.565 GB | 5.013 GB | 27.11 G | 3,099.42 T | 0.956 GB |
+| Official FP8 + BF16 KV (1024 B, Hopper/TileLang) | 322.10 GB | 22.565 GB | 5.013 GB | 27.11 G | 3,099.42 T | 1.672 GB |
+| Blackwell NVFP4 MoE (`nvidia/GLM-5.3-Flash-NVFP4`) + FP8 KV | 186.07 GB | 18.329 GB | 2.888 GB | 22.35 G | 2,476.00 T | 0.933 GB |
+
+> `1.672 GB (BF16 KV) / 0.933 GB (TRT-LLM FP8 KV) = 1.79×`，与 SGLang Cookbook 在 GB300 上实测注释 *"about 1.8x the KV token capacity"* 精确吻合。若在 Blackwell 切换至 `nvidia/GLM-5.3-Flash-NVFP4`（MoE 专家量化至 NVFP4 W4A4），静态主干进一步降至 `186.1 GB`（单张 B300/GB300 级显存接近可装），B=64 权重访存再降 42.4% 至 `2.89 GB/tok`。
+
+## 二、KV 缓存容量 (Bytes)
+
+缓存由 **Global KV**（仅 11 个 DSA 层的 Main KV + `kpool=4` Indexer K，随序列线性增长）与 **KDA Local State**（34 个线性注意力层的固定递推状态 + Conv1d 状态，恒定 **`147.620 MB/请求`**）两部分构成。
+
+| 序列长度 | 常量 KDA State (34L) | 变量 Main KV (11L, 512 B) | 变量 Idx K (11L, kpool=4) | 总量 |
+| -------- | -------------------- | ------------------------- | ------------------------- | ---- |
+| 每 token | 147.620 MB | seq × 5,632 B | seq × 363 B | 147.620 MB + seq × 5,995 B |
+| KV序列 8K | 147.620 MB | 0.046 GB | 0.003 GB | **0.197 GB** |
+| KV序列 32K | 147.620 MB | 0.185 GB | 0.012 GB | **0.344 GB** |
+| KV序列 128K | 147.620 MB | 0.738 GB | 0.048 GB | **0.933 GB** |
+| KV序列 1024K | 147.620 MB | 5.906 GB | 0.381 GB | **6.434 GB** |
+
+### 2.1 Main KV 缓存 (DSA MLA-NoPE, 11 层) = 512 Bytes/token
+
+- `mla_use_nope=True` 且 `qk_rope_head_dim=0`，完全取消 64 维 RoPE 段；Blackwell SGLang 默认 `--dsa-*-backend trtllm --kv-cache-dtype fp8_e4m3` 采用 Raw FP8 E4M3 布局（`512 × 1 B = 512 B/token`，无 tile scale，见 `dsa_backend.py:552`）。
+- 对照：FlashMLA `V32_NO_ROPE` 分块布局为 `512 FP8 + 16 B (4×FP32 scale) = 528 B/token`；BF16 布局为 `1,024 B/token`。
+
+### 2.2 Indexer K 缓存 (kpool=4 压缩, 11 层) = 33 Bytes/token
+
+- 每 4 个 token 经 `index_kpool_compress_ape/gate` 池化为 1 个 FP8 条目（`128 FP8 + 4 B FP32 scale = 132 B/池`），折合 **`33 B/token`**；Top-2048 在池粒度选 `512` 池（另加 `22.5 KB/请求` 的 in-progress tail 缓冲）。
+
+### 2.3 整模型 Global KV Cache Per Token（DSA + Indexer）
 
 ```shell
-# 1) Main KV (MLA-NoPE, 11 DSA 层)
-11 Layers × 1024B/token = 11264 Bytes/token
-
-# 2) Indexer K (11 层, FP8, kpool=4)
-11 Layers × 132B/pool ÷ 4 pool = 363 Bytes/token
-
+# 1) Main KV (11 DSA 层, Raw FP8 NoPE)
+11 Layers × 512 B/token = 5,632 Bytes/token
+# 2) Indexer K (11 DSA 层, FP8, kpool=4)
+11 Layers × (132 B/pool ÷ 4) = 363 Bytes/token
 # 合计
-11264 + 363 = 11627 Bytes/token
+5,632 + 363 = 5,995 Bytes/token   (1M 上下文仅 6.286 GB Global KV + 0.148 GB KDA = 6.434 GB)
 ```
 
-> 注：支持最长 1M (1048576) 上下文，1M 序列 Global KV ≈ 8 × 1.524 = 12.19 GB（对比 GLM-5.3 的 97.13 GB）
-
-### 1.4 整模型 Local State (KDA，与序列长度无关)
-
-KDA 为线性注意力，不存 KV，只存固定大小状态
+### 2.4 整模型 Local State (KDA 34 层，与序列长度无关)
 
 ```shell
-# Recurrent state (FP32, auto)
-34 Layers × 64 heads × 128 × 128 × 4B = 142.606336 MB
-
-# Conv state (kernel=4, BF16)
-34 Layers × (3 × 64×128) × (4-1) × 2B = 5.013504 MB
-
-# 合计
-142.606336 + 5.013504 = 147.619840 MB
+# Recurrent state (FP32): 34 × 64 heads × 128 × 128 × 4B = 142.606336 MB
+# Conv1d state (BF16, k=4): 34 × (3 × 64 × 128) × (4-1) × 2B = 5.013504 MB
+# 合计: 147.619840 MB/req (TP 切分时按 1/TP 分摊到各卡)
 ```
 
-> 精度说明 (vllm `mamba_utils.py` `kda_state_dtype`)：conv state 随模型 dtype = BF16，recurrent state `mamba_ssm_cache_dtype=auto` 恒为 FP32
+## 三、Decode KV 访存量 (Bytes)
 
-## 二、访存量 (Bytes)
+Decoder 每步读取 11 层 DSA Main KV Top-2048（常量 `11.534 MB`）+ 34 层 KDA State（常量 `147.620 MB`，注：写回再计 1 次则为 `295.24 MB`）+ 11 层 kpool=4 Indexer 全量池扫描（变量 `seq × 363 B`）。
 
-**128K 序列 = 23.068672 + 47.611776 + 147.619840 = 218.300288 MB**
+| 序列长度 | 常量 DSA Main (Top2048) | 常量 KDA State (34L 读) | 变量 Idx K (kpool=4) | 总量 |
+| -------- | ----------------------- | ----------------------- | -------------------- | ---- |
+| 每 token (seq ≥ 2K) | 11.534 MB | 147.620 MB | seq × 363 B | 159.154 MB + seq × 363 B |
+| KV序列 8K | 11.534 MB | 147.620 MB | 2.974 MB | **162.128 MB** |
+| KV序列 32K | 11.534 MB | 147.620 MB | 11.895 MB | **171.049 MB** |
+| KV序列 128K | 11.534 MB | 147.620 MB | 47.579 MB | **206.733 MB** |
+| KV序列 1024K | 11.534 MB | 147.620 MB | 380.633 MB | **539.787 MB** |
 
-- Main KV (DSA)：`11 Layers x Top(2048) x 1024B/token = 23.068672 MB`，每层只选 Top2048（512 池）
+## 四、Decoder 访存量和计算量
 
-- Indexer K (kpool)：`11 Layers x (131072÷4) x 132B/pool = 47.611776 MB` 全量池扫描
+### 4.1 激活权重访存分解
 
-- KDA Local State：`34 Layers x 4.341760 MB = 147.619840 MB`，每 token 读/写 recurrent state（读计一次）
+> **运行时精度实证**：FP8 模块（Dense MLP、MoE 专家、DSA 4 个线性层）按 SM100 DeepGEMM `1×128` UE8M0 scale（`1.0078125 B/param`）计；**34 层 KDA 线性层、`11` 层 DSA `kv_b_proj` 与 Indexer 全部保持 BF16**（`2 B/param`），合计 BF16/FP32 非量化权重占单步激活访存的 **`50.5%`**（`11.40 GB / 22.57 GB`）。
 
-## 三、Decoder 计算量 (FLOPs)
+| # | 模块 (执行序) | 激活参数 | 精度 (Blackwell 运行时) | 权重访存/token (batch=1) |
+| --- | ------------- | -------- | ----------------------- | ------------------------ |
+| 1 | Embedding (只读 1 行) + RMSNorms | 0.0004 B | BF16 | 0.799 MB |
+| 2 | **KDA 线性投影 (34 层)** (`q/k/v/o/f/g/b` + FP32 conv/dt) | 4.644 B | **BF16 + FP32 (未量化)** | **9.373 GB** |
+| 3a | DSA MLA `q_a`/`q_b`/`kv_a`/`o_proj` (11 层) | 1.321 B | FP8 E4M3 (+ SM100 `1×128`) | 1.116 GB |
+| 3b | **DSA MLA `kv_b_proj` (11 层)** | 0.185 B | **BF16 (未量化)** | 0.369 GB |
+| 3c | **DSA Indexer `wk`/`wq_b`/`weights_proj` (11 层)** | 0.076 B | **BF16 (未量化)** | 0.153 GB |
+| 4 | 4-Stream mHC (`hc_attn_fn`/`hc_ffn_fn`, 45 层) | 0.035 B | FP32 | 0.142 GB |
+| 5 | Dense MLP (L0–2, 3 层) | 0.453 B | FP8 E4M3 (+ SM100 `1×128`) | 0.457 GB |
+| 6 | MoE Router gate (42 层) | 0.050 B | BF16 (+FP32 bias) | 0.099 GB |
+| 7 | MoE 路由专家 (42 层 × top8) | 8.456 B | FP8 E4M3 (+ SM100 `1×128`) | **8.522 GB** |
+| 8 | MoE 共享专家 (42 层 × 1) | 1.057 B | FP8 E4M3 (+ SM100 `1×128`) | 1.065 GB |
+| 9 | lm_head (`154880 × 4096`) | 0.634 B | BF16 | 1.269 GB |
+| | **合计（静态主干 322.10 GB）** | **16.733 B** | | **≈ 22.565 GB** |
 
-**128K 序列 = 18G + 2.953G + 0.214G + 131072 x 11264 Flops/token = 22.6 GFLOPs**
+### 4.2 Batch 摊薄与 KV 访存对比
 
-> 论文口径：计算量按 `BF16/FP8/FP4 = 1/0.5/0.25` 折算
+均匀路由下单步命中路由专家并集 = `min(B × 8, 288)`，在 `B = 36` 时饱和全部 288 个专家；其余非路由权重（`14.043 GB`，其中 BF16 KDA 占 `9.37 GB`）按 `1/B` 摊薄：
 
-### 3.1 激活权重 GEMM
+| batch | 命中路由 (个) | 路由专家/token | 除路由外权重/token | KV+KDA 8K | KV+KDA 32K | KV+KDA 128K | 权重占比@128K | 总和@128K |
+| ----- | ------------- | -------------- | ------------------ | --------- | ---------- | ----------- | ------------- | --------- |
+| 1 | 8 | 8.522 GB | 14.043 GB | 0.162 GB | 0.171 GB | 0.207 GB | 99.1% | **22.771 GB** |
+| 8 | 64 | 8.522 GB | 1.755 GB | 0.162 GB | 0.171 GB | 0.207 GB | 98.0% | **10.484 GB** |
+| 32 | 256 | 8.522 GB | 0.439 GB | 0.162 GB | 0.171 GB | 0.207 GB | 97.7% | **9.167 GB** |
+| 64 | 288 | 4.793 GB | 0.219 GB | 0.162 GB | 0.171 GB | 0.207 GB | 96.0% | **5.220 GB** |
+| 128 | 288 | 2.397 GB | 0.110 GB | 0.162 GB | 0.171 GB | 0.207 GB | 92.4% | **2.713 GB** |
+| 256 | 288 | 1.198 GB | 0.055 GB | 0.162 GB | 0.171 GB | 0.207 GB | 85.8% | **1.460 GB** |
 
-模型激活参数 A18B，权重 FP8 E4M3 block-wise (128×128) + 动态激活（W8A8），实际计算采用 FP8
+### 4.3 Decoder 计算量 (FLOPs)
 
-计算量：`18B x 2 x FP8(0.5) = 18 GFlops`，Decoder `seq_q=1` 因此是常量
+> Blackwell SM100 实际硬件吞吐口径（相对 BF16 = 1.0）：`FP8 = 0.5`，`BF16 = 1.0`，`mHC TF32 = 2.0`。
 
-> 备注：layernorm / mlp.gate(路由) / 小投影不量化保持 BF16（config `modules_to_not_convert`），MoE 路由为 FP32；mHC 的流混合矩阵参数量极小，已含在激活口径内
+| # | 模块 (执行序) | 激活参数 | 精度 | GFlops/token |
+| --- | ------------- | -------- | ---- | ------------ |
+| 1 | KDA 线性投影 (34 层) | 4.644 B | BF16 (1.0) | **9.359** |
+| 2 | DSA 投影 (`q_a/q_b/kv_a/o` FP8 + `kv_b` BF16 + Idx BF16) | 1.582 B | FP8 (0.5) + BF16 (1.0) | 1.629 |
+| 3 | 4-Stream mHC (45 层) | 0.035 B | TF32 (2.0) | 0.142 |
+| 4 | Dense MLP (3 层) + MoE (8E+1S FP8 + Gate BF16) | 10.015 B | FP8 (0.5) + BF16 (1.0) | 10.065 |
+| 5 | lm_head (`154880 × 4096`) | 0.634 B | BF16 (1.0) | 1.269 |
+| | **常量权重 GEMM 合计** | **16.733 B** | | **22.463** |
 
-### 3.2 DSA MLA Attention (11 层)
+| 序列长度 (每 token) | 常量权重 GEMM | DSA MLA-NoPE (BF16) | KDA 递推 (34L) | DSA Idx (FP8, kpool=4) | 总量 |
+| ------------------- | ------------- | ------------------- | -------------- | ---------------------- | ---- |
+| 通式 (seq ≥ 2K) | 22.463 GFlops | 2.953 GFlops | 0.214 GFlops | seq × 11,264 FLOPs | 25.630 G + seq × 11,264 |
+| 4K | 22.463 GFlops | 2.953 GFlops | 0.214 GFlops | 0.046 GFlops | **25.676 GFlops** |
+| 16K | 22.463 GFlops | 2.953 GFlops | 0.214 GFlops | 0.185 GFlops | **25.814 GFlops** |
+| 64K | 22.463 GFlops | 2.953 GFlops | 0.214 GFlops | 0.738 GFlops | **26.368 GFlops** |
+| 128K | 22.463 GFlops | 2.953 GFlops | 0.214 GFlops | 1.476 GFlops | **27.106 GFlops** |
+| 256K | 22.463 GFlops | 2.953 GFlops | 0.214 GFlops | 2.953 GFlops | **28.582 GFlops** |
+| 1024K | 22.463 GFlops | 2.953 GFlops | 0.214 GFlops | 11.811 GFlops | **37.441 GFlops** |
 
-计算 `Q@K.T` 和 `P@V` 计算精度为 BF16，FP8 仅存储/权重；decode 走吸收形态（NoPE，latent 512 维）
+## 五、Prefill 访存量和计算量
 
-输入输出 Shape 如下：
+34 层 KDA 采用 Chunkwise 并行算法（chunk size `C=64`，`0.250 GFlops/token`）；11 层 DSA MLA-NoPE 采用 MHA 非吸收展开（`256+256=512` 维/头）+ TRT-LLM FP8 Sparse Attention（直接读写 `512 B/tok` Raw FP8 KV，免 BF16 暂存）。
 
-```python
-q.shape = [b, Hq(64), seq_q, kv_lora(512)]
-k.shape = [b, top(2048), kv_lora(512)]
-p.shape = [b, Hq(64), seq_q, top(2048)] # P = Q @ K.T
-v.shape = [b, top(2048), kv_lora(512)]
-o.shape = [b, Hq(64), seq_q, kv_lora(512)] # O = P @ V
-```
+### 5.1 激活权重访存（按 S 摊薄）
 
-计算量如下，是常量，不随序列长度变化
+单步命中全部 288 个路由专家（`306.784 GB`）+ 非路由权重（`14.043 GB`）= **`320.827 GB/step`**。
 
-```python
-# P = Q @ K.T
-11 Layers x Hq(64) x seq_q(1) x top(2048) x kv_lora(512) x 2 x BF16(1) = 1.476 GFlops
-# O = P @ V
-11 Layers x Hq(64) x seq_q(1) x top(2048) x kv_lora(512) x 2 x BF16(1) = 1.476 GFlops
+| S | 权重/step | 权重/token | KV+KDA 访存/token | KV+KDA 单步合计 | 权重占比 |
+| ----- | --------- | ---------- | ----------------- | --------------- | -------- |
+| 4K | 320.827 GB | 0.0783 GB | **11.708 MB** | **0.048 TB** | 87.00% |
+| 16K | 320.827 GB | 0.0196 GB | **16.100 MB** | **0.264 TB** | 54.88% |
+| 64K | 320.827 GB | 0.0049 GB | **25.562 MB** | **1.675 TB** | 16.07% |
+| 128K | 320.827 GB | 0.0024 GB | **37.547 MB** | **4.921 TB** | 6.12% |
+| 256K | 320.827 GB | 0.0012 GB | **61.381 MB** | **16.091 TB** | 1.95% |
+| 1024K | 320.827 GB | 0.0003 GB | **204.152 MB** | **214.069 TB** | 0.15% |
 
-# 合计
-1.476 + 1.476 = 2.953 GFlops
-```
+### 5.2 Prefill 计算量 (FLOPs)
 
-### 3.3 KDA Linear Attention (34 层)
+仅末尾 1 个 token 执行 `lm_head`（`0.0013 TFlops`）：
 
-线性注意力 decode 为递推形式，计算量是常量，不随序列长度变化；BF16 计算（state 更新 FP32，此处按 BF16 口径 = 1 折算）
+| S | 激活权重 GEMM | DSA MLA (MHA) | KDA Chunkwise (34L) | DSA Idx (kpool=4) | 总量 (MHA 推荐) | 对照：MQA 吸收态 |
+| ----- | ------------- | ------------- | ------------------- | ----------------- | --------------- | ---------------- |
+| 4K | 86.812 TFlops | 4.536 TFlops | 1.022 TFlops | 0.095 TFlops | **92.465 TFlops** | 97.001 TFlops |
+| 16K | 347.245 TFlops | 22.678 TFlops | 4.089 TFlops | 1.512 TFlops | **375.524 TFlops** | 398.202 TFlops |
+| 64K | 1,388.977 TFlops | 95.246 TFlops | 16.355 TFlops | 24.190 TFlops | **1,524.767 TFlops** | 1,620.013 TFlops |
+| 128K | 2,777.952 TFlops | 192.003 TFlops | 32.710 TFlops | 96.758 TFlops | **3,099.423 TFlops** | 3,291.426 TFlops |
+| 256K | 5,555.902 TFlops | 385.517 TFlops | 65.421 TFlops | 387.030 TFlops | **6,393.870 TFlops** | 6,779.387 TFlops |
+| 1024K | 22,223.605 TFlops | 1,546.601 TFlops | 261.684 TFlops | 6,192.455 TFlops | **30,224.346 TFlops** | 31,770.947 TFlops |
 
-```python
-# 每 token 每层: 状态衰减 + delta rule 更新 + 输出 ≈ 3 次 state matvec
-34 Layers x 3 x H(64) x d(128) x d(128) x 2 = 213.909504 MFlops
+## 六、Kernel 实现（Blackwell SM100）
 
-# 合计 ≈ 0.214 GFlops (conv1d kernel=4 约 0.2M/层, 忽略)
-```
-
-### 3.4 DSA Indexer (11 层, kpool=4)
-
-`q_idx @ k_idx.T` 的存储精度和计算精度都是 FP8，在池粒度扫描（扫描量 = seq/4），计算量是变量，随序列长度变化
-
-```python
-# 输入输出 Shape
-q_idx.shape = [b, idx_head(32), seq_q, idx_dim(128)]
-k_idx.shape = [b, seq_k/4 (池数), idx_dim(128)]
-
-# 每 token 计算量
-11 Layers x idx_head(32) x seq_q(1) x (seq_k/4) x idx_dim(128) x 2 x FP8(0.5) = 11264 Flops/token
-
-# seq_k = 131072
-131072 tokens x 11264 Flops/token = 1.476 GFlops
-```
-
-### 3.5 计算总量
-
-```python
-常量 激活GEMM = 18 GFlops
-常量 DSA MLA = 2.953 GFlops
-常量 KDA Attn = 0.214 GFlops
-变量 DSA Idx = 131072 tokens x 11264 Flops/token = 1.476 GFlops
-
-# 合计
-18 + 2.953 + 0.214 + 1.476 = 22.643 GFlops
-```
-
-## 四、Prefill 计算量 (FLOPs)
-
-**128K 序列 = 2359.3 + 193.5 + 28.1 + 96.8 = 2677.7 TFlops ≈ 2.7 PFlops**
-
-> 因果掩码：Indexer 池扫描只算下三角 ≈ (seq/4)²/2 池对；DSA Top-K 天然因果（前 2048 个位置按 min(2048, pos) 计，修正量 <1%，此处忽略）
-> MLA prefill 采用 MHA 展开形态（对齐参考实现）：每 head K = 256 维、V = 256 维（NoPE）
-
-### 4.1 激活权重 GEMM
-
-与 Decoder 3.1 相同，A18B 按真实计算的 FP8 计算，计算量随序列长度线性增长 (≈ seq)
-
-`131072 tokens x 18B x 2 x FP8(0.5) = 2359.296 TFlops`
-
-### 4.2 DSA MLA Attention (11 层)
-
-计算 `Q@K.T` 和 `P@V` 计算精度为 BF16，prefill 采用 MHA 展开形态
-
-输入输出 Shape 如下：
-
-```python
-q.shape = [b, Hq(64), seq_q, qk_nope(256)]
-k.shape = [b, Hq(64), top(2048), qk_nope(256)]
-p.shape = [b, Hq(64), seq_q, top(2048)] # P = Q @ K.T
-v.shape = [b, Hq(64), top(2048), v_head_dim(256)]
-o.shape = [b, Hq(64), seq_q, v_head_dim(256)] # O = P @ V
-```
-
-计算量随序列长度线性增长 (≈ seq)
-
-```python
-# P = Q @ K.T + O = P @ V
-11 Layers x Hq(64) x seq_q(?) x top(2048) x (256+256) x 2 x BF16(1) = 1.476 GFlops/token
-
-# 全序列 128K
-131072 tokens x 1.476 GFlops/token = 193.5 TFlops
-```
-
-> 注：若 prefill 沿用 decode 的吸收形态 (512+512=1024 维/head)，此项为 387.0 TFlops，是展开形态的 2 倍
-
-### 4.3 KDA Linear Attention (34 层)
-
-prefill 为分块 (chunk) 并行扫描，计算量随序列长度线性增长，per-token 与递推形态同量级
-
-```python
-# 每 token
-34 Layers x 3 x H(64) x d(128) x d(128) x 2 = 213.909504 MFlops/token
-
-# 全序列
-131072 tokens x 0.214 GFlops/token = 28.1 TFlops
-```
-
-### 4.4 DSA Indexer (11 层, kpool=4)
-
-`q_idx @ k_idx.T` 的存储精度和计算精度都是 FP8，计算量随序列长度平方增长（因果下三角，K 侧为 kpool=4 压缩池）
-
-```python
-# 每 token 计算量
-11 Layers x idx_head(32) x seq_q(?) x (seq_k/4) x idx_dim(128) x 2 x FP8(0.5) x causal(0.5) = 5632 Flops/token²
-
-# seq_q = seq_k = 131072，池对数 = seq²/4，下三角 ÷ 2
-131072² token² ÷ 4 pool x 5632 x 2 Flops = 96.8 TFlops
-```
-
-### 4.5 计算总量
-
-```python
-线性 激活GEMM = 131072 tokens x 18 GFlops = 2359.296 TFlops
-线性 DSA MLA = 131072 tokens x 1.476 GFlops/token = 193.5 TFlops
-线性 KDA Attn = 131072 tokens x 0.214 GFlops/token = 28.1 TFlops
-平方 DSA Idx = 131072² token² x 5632 Flops/token² = 96.8 TFlops
-
-# 合计
-2359.3 + 193.5 + 28.1 + 96.8 = 2677.7 TFlops ≈ 2.7 PFlops
-```
+- **DSA Sparse Attention (`trtllm` FP8 KV)**：Blackwell B200/B300/GB200/GB300 默认 `--dsa-prefill-backend trtllm --dsa-decode-backend trtllm --kv-cache-dtype fp8_e4m3`，直接读写 `512 B/tok` Raw FP8 NoPE KV，容量较 BF16 提升 1.79×；另有 FlashMLA `V32_NO_ROPE` (`528 B/tok`) 与 TileLang 路径。
+- **KDA Linear Attention (`FlashKDA` / `kda_fused_decode`)**：Decode 走 SM100 TMA 融合 KDA decode kernel（在 B200/B300 上支持至任意 decode batch，`glm5_next.py:880`），单次读写 FP32 递推状态；Verify 步走融合 KDA verify kernel；Prefill 走 chunkwise `C=64` 矩阵化更新。
+- **MoE GEMM (`flashinfer_trtllm`)**：Blackwell 默认 `--moe-runner-backend flashinfer_trtllm` 执行 288 选 8 路由专家 FP8/NVFP4 GEMM + 共享专家融合；4-Stream mHC 在小 batch 下融合 `apply_mhc_post_pre_boundary`。
+- **DSA kpool=4 Indexer**：通过 `index_kpool_compress` 将每 4 个 token 池化为 1 个 FP8 条目，在池粒度跑 `fp8_paged_mqa_logits` 选 Top-512 池并始终拼入尾部 raw tail slots。
 
 ## 参考
 
-- 模型卡片 (320B-A18B, sparse+linear 混合, mHC) https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash (`README.md`)
-- 模型参数 https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash (`config.json`: `text_config`)
-- kpool=4 压缩与池粒度 topk vllm `vllm/transformers_utils/configs/glm5_next.py` ("Every index_kpool indexer K entries pool into one stored entry")
-- Indexer K 缓存池存储 (`tokens_per_state=index_kpool`) vllm `vllm/models/glm5next/common/attention.py` (`Glm5NextIndexerCache`)
-- Tail cache (in-progress pool raw K+gate) vllm `vllm/models/glm5next/common/attention.py` (`Glm5NextTailCache`)
-- KDA state 形状与精度 (recurrent FP32 / conv BF16) vllm `vllm/model_executor/layers/mamba/mamba_utils.py` (`kda_state_shape`/`kda_state_dtype`)
-- Indexer Q 经 FWHT-128 旋转后 FP8 量化 vllm `vllm/models/glm5next/common/attention.py` (`fwht128_quant_fp8`)
+- 本地模型快照：`repos/models/GLM-5.3-Flash-FP8/{config.json,model.safetensors.index.json}` & `repos/models/QUANTIZATION_ANALYSIS.md`
+- SGLang Blackwell 配方与源码：`repos/inference/sglang/docs/cookbook/autoregressive/GLM/GLM-5.3-Flash.mdx`、`glm5_next.py`、`dsa_backend.py`
+- InferenceX 黄金接受长度：`repos/benchmarks/InferenceX/inferencex-e2e/infx/golden_al_distribution/glm-5.3-flash__mtp__native__default-default.yaml`
+- GLM-5 技术报告：https://arxiv.org/abs/2602.15763 ；GLM-5.3-Flash 博客：https://z.ai/blog/glm-5.3-flash
+- 同系列分析：`GLM-5.1.md`、`GLM-5.2.md`、`GLM-5.3.md`、`GLM-5.4.md`
